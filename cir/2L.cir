@@ -1,0 +1,39 @@
+* 2L.cir -- the 2LAL cells the 4LAL decks use (PASS, PHAS2), and the wiring of aa.cir's power-clock
+* sources to the clock nets P0-P3. Clipped for aasrc/4LAL from Zettaflops' 2LAL library: only what the decks here instantiate.
+* Copyright 2022-2026 Zettaflops LLC. Licensed under the Apache License, Version 2.0 (see LICENSE and NOTICE).
+*
+* PASS is a transmission gate: an nFET and a pFET in parallel, switched by a dual-rail control (GT, GC). PHAS2 is one phase of
+* the 2LAL shift register: four PASS, the setter from the node before (L0, L2) and the retractor from the node after (L1, L3).
+* mw scales the device widths (1 = minimum).
+
+*** SUBCIRCUIT DEFINITIONS
+.if (1)
+.SUBCKT PASS D GT GC S nsub psub mw=1                       $ Pass gate. Args: Drain GateT/C Source nsub psub. mw scales both device widths (1 = as before).
+xM10 D GT S nsub nFET n=1 m={mw}                            $ pass gate
+xM11 D GC S psub pFET n=1 m={mw}
+.ENDS PASS
+
+.SUBCKT PHAS2 iiT iiC ooT ooC L0 L1 L2 L3 nsub psub mw=1    $ One phase of the 2LAL shift register. Args: iiT/C ooT/C clocks/power supplies. mw passes through to PASS.
+X1 iiT ooT ooC L0 nsub psub PASS mw={mw}
+X2 iiC ooT ooC L2 nsub psub PASS mw={mw}
+X3 ooT iiT iiC L1 nsub psub PASS mw={mw}
+X4 ooC iiT iiC L3 nsub psub PASS mw={mw}
+C1 iiT nsub 4f                                              $ load capacitors on inputs, to simulate wiring
+C2 iiC nsub 4f
+.ENDS PHAS2
+
+.endif
+
+*** TOP-LEVEL CIRCUIT
+
+.if (flag4lc=0) $ flag4lc
+R4lc30 Sx0 P0 .1                                            $ to prevent plotting errors due to unconnected wires
+R4lc41 Sx1 P1 .1
+R4lc52 Sx2 P2 .1
+R4lc53 Sx3 P3 .1
+R4lc34 P0 s0 .1                                             $ to prevent plotting errors due to unconnected wires
+R4lc45 P1 s1 .1
+R4lc56 P2 s2 .1
+R4lc57 P3 s3 .1
+.endif $ flag4lc
+

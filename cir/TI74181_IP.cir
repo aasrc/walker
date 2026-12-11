@@ -1,0 +1,1177 @@
+* TI74181_IP.cir -- TI74181 as one 4LAL IP block: the forward cascade (nodes 0 to 4) of aasrc/4LAL's
+* benchmarks/W4_TI74181_K5 ring (22 gates, 98 buffers), cut out by tools/cutring.py. Inputs at tick 0 (ports
+* ending in i), outputs at tick 4 (ending in o): the outputs, the inputs carried along, and the intermediate lines the
+* reverse cascade reads; hold copies at tick 5 (ending in q), which the last gates read. Its buffers are 4L.cir's,
+* PASS and PHAS2 are 2L.cir's.
+* walker: TI74181 roles=i:0,o:4,q:5 order=dfs
+* The gates' m ports are their own internal nodes, one set per instance:
+* walker: internal=m[fn][0-9]+
+
+.param flag4lc=0                  $ read by 2L.cir; a bench sets it in aa.cir
+.include 4L.cir
+.include 2L.cir
+
+.SUBCKT W_GAEB f0iT f0iC nf0iT nf0iC f1iT f1iC nf1iT nf1iC f2iT f2iC nf2iT nf2iC f3iT f3iC nf3iT nf3iC f4iT f4iC nf4iT nf4iC yoT yoC nyoT nyoC f0qT f0qC nf0qT nf0qC f1qT f1qC nf1qT nf1qC f2qT f2qC nf2qT nf2qC f3qT f3qC nf3qT nf3qC f4qT f4qC nf4qT nf4qC mf0T mf1T mf2T mf3T mf4T mf0C mf1C mf2C mf3C mf4C mn0T mn1T mn2T mn3T mn4T mn0C mn1C mn2C mn3C mn4C L0 L1 L2 L3 nsub psub
+XP1 mf0T nf1iT nf1iC L1 nsub psub PASS
+XP2 mf0T nf1qT nf1qC L1 nsub psub PASS
+XP3 mf1T f1iT f1iC L1 nsub psub PASS
+XP4 mf1T f1qT f1qC L1 nsub psub PASS
+XP5 mf2T f0iT f0iC mf1T nsub psub PASS
+XP6 mf2T f0qT f0qC mf1T nsub psub PASS
+XP7 mf2T nf0iT nf0iC mf0T nsub psub PASS
+XP8 mf2T nf0qT nf0qC mf0T nsub psub PASS
+XP9 mf3T f4iT f4iC mf2T nsub psub PASS
+XP10 mf3T f4qT f4qC mf2T nsub psub PASS
+XP11 mf4T f3iT f3iC mf3T nsub psub PASS
+XP12 mf4T f3qT f3qC mf3T nsub psub PASS
+XP13 yoT f2iT f2iC mf4T nsub psub PASS
+XP14 yoT f2qT f2qC mf4T nsub psub PASS
+XP15 mf0C nf1iT nf1iC L3 nsub psub PASS
+XP16 mf0C nf1qT nf1qC L3 nsub psub PASS
+XP17 mf1C f1iT f1iC L3 nsub psub PASS
+XP18 mf1C f1qT f1qC L3 nsub psub PASS
+XP19 mf2C f0iT f0iC mf1C nsub psub PASS
+XP20 mf2C f0qT f0qC mf1C nsub psub PASS
+XP21 mf2C nf0iT nf0iC mf0C nsub psub PASS
+XP22 mf2C nf0qT nf0qC mf0C nsub psub PASS
+XP23 mf3C f4iT f4iC mf2C nsub psub PASS
+XP24 mf3C f4qT f4qC mf2C nsub psub PASS
+XP25 mf4C f3iT f3iC mf3C nsub psub PASS
+XP26 mf4C f3qT f3qC mf3C nsub psub PASS
+XP27 yoC f2iT f2iC mf4C nsub psub PASS
+XP28 yoC f2qT f2qC mf4C nsub psub PASS
+XP29 mn0T f1iT f1iC L1 nsub psub PASS
+XP30 mn0T f1qT f1qC L1 nsub psub PASS
+XP31 mn1T nf1iT nf1iC L1 nsub psub PASS
+XP32 mn1T nf1qT nf1qC L1 nsub psub PASS
+XP33 mn2T f0iT f0iC mn1T nsub psub PASS
+XP34 mn2T f0qT f0qC mn1T nsub psub PASS
+XP35 mn2T nf0iT nf0iC mn0T nsub psub PASS
+XP36 mn2T nf0qT nf0qC mn0T nsub psub PASS
+XP37 mn3T f4iT f4iC mn2T nsub psub PASS
+XP38 mn3T f4qT f4qC mn2T nsub psub PASS
+XP39 mn3T nf4iT nf4iC L1 nsub psub PASS
+XP40 mn3T nf4qT nf4qC L1 nsub psub PASS
+XP41 mn4T f3iT f3iC mn3T nsub psub PASS
+XP42 mn4T f3qT f3qC mn3T nsub psub PASS
+XP43 mn4T nf3iT nf3iC L1 nsub psub PASS
+XP44 mn4T nf3qT nf3qC L1 nsub psub PASS
+XP45 nyoT f2iT f2iC mn4T nsub psub PASS
+XP46 nyoT f2qT f2qC mn4T nsub psub PASS
+XP47 nyoT nf2iT nf2iC L1 nsub psub PASS
+XP48 nyoT nf2qT nf2qC L1 nsub psub PASS
+XP49 mn0C f1iT f1iC L3 nsub psub PASS
+XP50 mn0C f1qT f1qC L3 nsub psub PASS
+XP51 mn1C nf1iT nf1iC L3 nsub psub PASS
+XP52 mn1C nf1qT nf1qC L3 nsub psub PASS
+XP53 mn2C f0iT f0iC mn1C nsub psub PASS
+XP54 mn2C f0qT f0qC mn1C nsub psub PASS
+XP55 mn2C nf0iT nf0iC mn0C nsub psub PASS
+XP56 mn2C nf0qT nf0qC mn0C nsub psub PASS
+XP57 mn3C f4iT f4iC mn2C nsub psub PASS
+XP58 mn3C f4qT f4qC mn2C nsub psub PASS
+XP59 mn3C nf4iT nf4iC L3 nsub psub PASS
+XP60 mn3C nf4qT nf4qC L3 nsub psub PASS
+XP61 mn4C f3iT f3iC mn3C nsub psub PASS
+XP62 mn4C f3qT f3qC mn3C nsub psub PASS
+XP63 mn4C nf3iT nf3iC L3 nsub psub PASS
+XP64 mn4C nf3qT nf3qC L3 nsub psub PASS
+XP65 nyoC f2iT f2iC mn4C nsub psub PASS
+XP66 nyoC f2qT f2qC mn4C nsub psub PASS
+XP67 nyoC nf2iT nf2iC L3 nsub psub PASS
+XP68 nyoC nf2qT nf2qC L3 nsub psub PASS
+.ENDS W_GAEB
+
+.SUBCKT W_GCN4B f0iT f0iC nf0iT nf0iC f1iT f1iC nf1iT nf1iC f2iT f2iC nf2iT nf2iC yoT yoC nyoT nyoC f0qT f0qC nf0qT nf0qC f1qT f1qC nf1qT nf1qC f2qT f2qC nf2qT nf2qC mf0T mf1T mf0C mf1C mn0T mn1T mn0C mn1C L0 L1 L2 L3 nsub psub
+XP1 mf0T f1iT f1iC L1 nsub psub PASS
+XP2 mf0T f1qT f1qC L1 nsub psub PASS
+XP3 mf1T nf0iT nf0iC mf0T nsub psub PASS
+XP4 mf1T nf0qT nf0qC mf0T nsub psub PASS
+XP5 yoT f2iT f2iC mf1T nsub psub PASS
+XP6 yoT f2qT f2qC mf1T nsub psub PASS
+XP7 yoT nf2iT nf2iC L1 nsub psub PASS
+XP8 yoT nf2qT nf2qC L1 nsub psub PASS
+XP9 mf0C f1iT f1iC L3 nsub psub PASS
+XP10 mf0C f1qT f1qC L3 nsub psub PASS
+XP11 mf1C nf0iT nf0iC mf0C nsub psub PASS
+XP12 mf1C nf0qT nf0qC mf0C nsub psub PASS
+XP13 yoC f2iT f2iC mf1C nsub psub PASS
+XP14 yoC f2qT f2qC mf1C nsub psub PASS
+XP15 yoC nf2iT nf2iC L3 nsub psub PASS
+XP16 yoC nf2qT nf2qC L3 nsub psub PASS
+XP17 mn0T nf1iT nf1iC L1 nsub psub PASS
+XP18 mn0T nf1qT nf1qC L1 nsub psub PASS
+XP19 mn1T f0iT f0iC L1 nsub psub PASS
+XP20 mn1T f0qT f0qC L1 nsub psub PASS
+XP21 mn1T nf0iT nf0iC mn0T nsub psub PASS
+XP22 mn1T nf0qT nf0qC mn0T nsub psub PASS
+XP23 nyoT f2iT f2iC mn1T nsub psub PASS
+XP24 nyoT f2qT f2qC mn1T nsub psub PASS
+XP25 mn0C nf1iT nf1iC L3 nsub psub PASS
+XP26 mn0C nf1qT nf1qC L3 nsub psub PASS
+XP27 mn1C f0iT f0iC L3 nsub psub PASS
+XP28 mn1C f0qT f0qC L3 nsub psub PASS
+XP29 mn1C nf0iT nf0iC mn0C nsub psub PASS
+XP30 mn1C nf0qT nf0qC mn0C nsub psub PASS
+XP31 nyoC f2iT f2iC mn1C nsub psub PASS
+XP32 nyoC f2qT f2qC mn1C nsub psub PASS
+.ENDS W_GCN4B
+
+.SUBCKT W_GF0 f0iT f0iC nf0iT nf0iC f1iT f1iC nf1iT nf1iC f2iT f2iC nf2iT nf2iC f3iT f3iC nf3iT nf3iC yoT yoC nyoT nyoC f0qT f0qC nf0qT nf0qC f1qT f1qC nf1qT nf1qC f2qT f2qC nf2qT nf2qC f3qT f3qC nf3qT nf3qC mf0T mf1T mf2T mf3T mf4T mf0C mf1C mf2C mf3C mf4C mn0T mn1T mn2T mn3T mn4T mn0C mn1C mn2C mn3C mn4C L0 L1 L2 L3 nsub psub
+XP1 mf0T f2iT f2iC L1 nsub psub PASS
+XP2 mf0T f2qT f2qC L1 nsub psub PASS
+XP3 mf1T nf1iT nf1iC mf0T nsub psub PASS
+XP4 mf1T nf1qT nf1qC mf0T nsub psub PASS
+XP5 mf2T nf2iT nf2iC L1 nsub psub PASS
+XP6 mf2T nf2qT nf2qC L1 nsub psub PASS
+XP7 mf3T f1iT f1iC L1 nsub psub PASS
+XP8 mf3T f1qT f1qC L1 nsub psub PASS
+XP9 mf3T nf1iT nf1iC mf2T nsub psub PASS
+XP10 mf3T nf1qT nf1qC mf2T nsub psub PASS
+XP11 mf4T f3iT f3iC mf3T nsub psub PASS
+XP12 mf4T f3qT f3qC mf3T nsub psub PASS
+XP13 mf4T nf3iT nf3iC mf1T nsub psub PASS
+XP14 mf4T nf3qT nf3qC mf1T nsub psub PASS
+XP15 yoT f0iT f0iC mf3T nsub psub PASS
+XP16 yoT f0qT f0qC mf3T nsub psub PASS
+XP17 yoT nf0iT nf0iC mf4T nsub psub PASS
+XP18 yoT nf0qT nf0qC mf4T nsub psub PASS
+XP19 mf0C f2iT f2iC L3 nsub psub PASS
+XP20 mf0C f2qT f2qC L3 nsub psub PASS
+XP21 mf1C nf1iT nf1iC mf0C nsub psub PASS
+XP22 mf1C nf1qT nf1qC mf0C nsub psub PASS
+XP23 mf2C nf2iT nf2iC L3 nsub psub PASS
+XP24 mf2C nf2qT nf2qC L3 nsub psub PASS
+XP25 mf3C f1iT f1iC L3 nsub psub PASS
+XP26 mf3C f1qT f1qC L3 nsub psub PASS
+XP27 mf3C nf1iT nf1iC mf2C nsub psub PASS
+XP28 mf3C nf1qT nf1qC mf2C nsub psub PASS
+XP29 mf4C f3iT f3iC mf3C nsub psub PASS
+XP30 mf4C f3qT f3qC mf3C nsub psub PASS
+XP31 mf4C nf3iT nf3iC mf1C nsub psub PASS
+XP32 mf4C nf3qT nf3qC mf1C nsub psub PASS
+XP33 yoC f0iT f0iC mf3C nsub psub PASS
+XP34 yoC f0qT f0qC mf3C nsub psub PASS
+XP35 yoC nf0iT nf0iC mf4C nsub psub PASS
+XP36 yoC nf0qT nf0qC mf4C nsub psub PASS
+XP37 mn0T nf2iT nf2iC L1 nsub psub PASS
+XP38 mn0T nf2qT nf2qC L1 nsub psub PASS
+XP39 mn1T f1iT f1iC L1 nsub psub PASS
+XP40 mn1T f1qT f1qC L1 nsub psub PASS
+XP41 mn1T nf1iT nf1iC mn0T nsub psub PASS
+XP42 mn1T nf1qT nf1qC mn0T nsub psub PASS
+XP43 mn2T f2iT f2iC L1 nsub psub PASS
+XP44 mn2T f2qT f2qC L1 nsub psub PASS
+XP45 mn3T nf1iT nf1iC mn2T nsub psub PASS
+XP46 mn3T nf1qT nf1qC mn2T nsub psub PASS
+XP47 mn4T f3iT f3iC mn3T nsub psub PASS
+XP48 mn4T f3qT f3qC mn3T nsub psub PASS
+XP49 mn4T nf3iT nf3iC mn1T nsub psub PASS
+XP50 mn4T nf3qT nf3qC mn1T nsub psub PASS
+XP51 nyoT f0iT f0iC mn3T nsub psub PASS
+XP52 nyoT f0qT f0qC mn3T nsub psub PASS
+XP53 nyoT nf0iT nf0iC mn4T nsub psub PASS
+XP54 nyoT nf0qT nf0qC mn4T nsub psub PASS
+XP55 mn0C nf2iT nf2iC L3 nsub psub PASS
+XP56 mn0C nf2qT nf2qC L3 nsub psub PASS
+XP57 mn1C f1iT f1iC L3 nsub psub PASS
+XP58 mn1C f1qT f1qC L3 nsub psub PASS
+XP59 mn1C nf1iT nf1iC mn0C nsub psub PASS
+XP60 mn1C nf1qT nf1qC mn0C nsub psub PASS
+XP61 mn2C f2iT f2iC L3 nsub psub PASS
+XP62 mn2C f2qT f2qC L3 nsub psub PASS
+XP63 mn3C nf1iT nf1iC mn2C nsub psub PASS
+XP64 mn3C nf1qT nf1qC mn2C nsub psub PASS
+XP65 mn4C f3iT f3iC mn3C nsub psub PASS
+XP66 mn4C f3qT f3qC mn3C nsub psub PASS
+XP67 mn4C nf3iT nf3iC mn1C nsub psub PASS
+XP68 mn4C nf3qT nf3qC mn1C nsub psub PASS
+XP69 nyoC f0iT f0iC mn3C nsub psub PASS
+XP70 nyoC f0qT f0qC mn3C nsub psub PASS
+XP71 nyoC nf0iT nf0iC mn4C nsub psub PASS
+XP72 nyoC nf0qT nf0qC mn4C nsub psub PASS
+.ENDS W_GF0
+
+.SUBCKT W_GF1 f0iT f0iC nf0iT nf0iC f1iT f1iC nf1iT nf1iC f2iT f2iC nf2iT nf2iC yoT yoC nyoT nyoC f0qT f0qC nf0qT nf0qC f1qT f1qC nf1qT nf1qC f2qT f2qC nf2qT nf2qC mf0T mf1T mf2T mf0C mf1C mf2C mn0T mn1T mn2T mn0C mn1C mn2C L0 L1 L2 L3 nsub psub
+XP1 mf0T f2iT f2iC L1 nsub psub PASS
+XP2 mf0T f2qT f2qC L1 nsub psub PASS
+XP3 mf1T nf2iT nf2iC L1 nsub psub PASS
+XP4 mf1T nf2qT nf2qC L1 nsub psub PASS
+XP5 mf2T f1iT f1iC mf1T nsub psub PASS
+XP6 mf2T f1qT f1qC mf1T nsub psub PASS
+XP7 mf2T nf1iT nf1iC mf0T nsub psub PASS
+XP8 mf2T nf1qT nf1qC mf0T nsub psub PASS
+XP9 yoT f0iT f0iC mf1T nsub psub PASS
+XP10 yoT f0qT f0qC mf1T nsub psub PASS
+XP11 yoT nf0iT nf0iC mf2T nsub psub PASS
+XP12 yoT nf0qT nf0qC mf2T nsub psub PASS
+XP13 mf0C f2iT f2iC L3 nsub psub PASS
+XP14 mf0C f2qT f2qC L3 nsub psub PASS
+XP15 mf1C nf2iT nf2iC L3 nsub psub PASS
+XP16 mf1C nf2qT nf2qC L3 nsub psub PASS
+XP17 mf2C f1iT f1iC mf1C nsub psub PASS
+XP18 mf2C f1qT f1qC mf1C nsub psub PASS
+XP19 mf2C nf1iT nf1iC mf0C nsub psub PASS
+XP20 mf2C nf1qT nf1qC mf0C nsub psub PASS
+XP21 yoC f0iT f0iC mf1C nsub psub PASS
+XP22 yoC f0qT f0qC mf1C nsub psub PASS
+XP23 yoC nf0iT nf0iC mf2C nsub psub PASS
+XP24 yoC nf0qT nf0qC mf2C nsub psub PASS
+XP25 mn0T nf2iT nf2iC L1 nsub psub PASS
+XP26 mn0T nf2qT nf2qC L1 nsub psub PASS
+XP27 mn1T f2iT f2iC L1 nsub psub PASS
+XP28 mn1T f2qT f2qC L1 nsub psub PASS
+XP29 mn2T f1iT f1iC mn1T nsub psub PASS
+XP30 mn2T f1qT f1qC mn1T nsub psub PASS
+XP31 mn2T nf1iT nf1iC mn0T nsub psub PASS
+XP32 mn2T nf1qT nf1qC mn0T nsub psub PASS
+XP33 nyoT f0iT f0iC mn1T nsub psub PASS
+XP34 nyoT f0qT f0qC mn1T nsub psub PASS
+XP35 nyoT nf0iT nf0iC mn2T nsub psub PASS
+XP36 nyoT nf0qT nf0qC mn2T nsub psub PASS
+XP37 mn0C nf2iT nf2iC L3 nsub psub PASS
+XP38 mn0C nf2qT nf2qC L3 nsub psub PASS
+XP39 mn1C f2iT f2iC L3 nsub psub PASS
+XP40 mn1C f2qT f2qC L3 nsub psub PASS
+XP41 mn2C f1iT f1iC mn1C nsub psub PASS
+XP42 mn2C f1qT f1qC mn1C nsub psub PASS
+XP43 mn2C nf1iT nf1iC mn0C nsub psub PASS
+XP44 mn2C nf1qT nf1qC mn0C nsub psub PASS
+XP45 nyoC f0iT f0iC mn1C nsub psub PASS
+XP46 nyoC f0qT f0qC mn1C nsub psub PASS
+XP47 nyoC nf0iT nf0iC mn2C nsub psub PASS
+XP48 nyoC nf0qT nf0qC mn2C nsub psub PASS
+.ENDS W_GF1
+
+.SUBCKT W_GF2 f0iT f0iC nf0iT nf0iC f1iT f1iC nf1iT nf1iC yoT yoC nyoT nyoC f0qT f0qC nf0qT nf0qC f1qT f1qC nf1qT nf1qC mf0T mf1T mf0C mf1C mn0T mn1T mn0C mn1C L0 L1 L2 L3 nsub psub
+XP1 mf0T nf1iT nf1iC L1 nsub psub PASS
+XP2 mf0T nf1qT nf1qC L1 nsub psub PASS
+XP3 mf1T f1iT f1iC L1 nsub psub PASS
+XP4 mf1T f1qT f1qC L1 nsub psub PASS
+XP5 yoT f0iT f0iC mf1T nsub psub PASS
+XP6 yoT f0qT f0qC mf1T nsub psub PASS
+XP7 yoT nf0iT nf0iC mf0T nsub psub PASS
+XP8 yoT nf0qT nf0qC mf0T nsub psub PASS
+XP9 mf0C nf1iT nf1iC L3 nsub psub PASS
+XP10 mf0C nf1qT nf1qC L3 nsub psub PASS
+XP11 mf1C f1iT f1iC L3 nsub psub PASS
+XP12 mf1C f1qT f1qC L3 nsub psub PASS
+XP13 yoC f0iT f0iC mf1C nsub psub PASS
+XP14 yoC f0qT f0qC mf1C nsub psub PASS
+XP15 yoC nf0iT nf0iC mf0C nsub psub PASS
+XP16 yoC nf0qT nf0qC mf0C nsub psub PASS
+XP17 mn0T f1iT f1iC L1 nsub psub PASS
+XP18 mn0T f1qT f1qC L1 nsub psub PASS
+XP19 mn1T nf1iT nf1iC L1 nsub psub PASS
+XP20 mn1T nf1qT nf1qC L1 nsub psub PASS
+XP21 nyoT f0iT f0iC mn1T nsub psub PASS
+XP22 nyoT f0qT f0qC mn1T nsub psub PASS
+XP23 nyoT nf0iT nf0iC mn0T nsub psub PASS
+XP24 nyoT nf0qT nf0qC mn0T nsub psub PASS
+XP25 mn0C f1iT f1iC L3 nsub psub PASS
+XP26 mn0C f1qT f1qC L3 nsub psub PASS
+XP27 mn1C nf1iT nf1iC L3 nsub psub PASS
+XP28 mn1C nf1qT nf1qC L3 nsub psub PASS
+XP29 nyoC f0iT f0iC mn1C nsub psub PASS
+XP30 nyoC f0qT f0qC mn1C nsub psub PASS
+XP31 nyoC nf0iT nf0iC mn0C nsub psub PASS
+XP32 nyoC nf0qT nf0qC mn0C nsub psub PASS
+.ENDS W_GF2
+
+.SUBCKT W_GF3 f0iT f0iC nf0iT nf0iC f1iT f1iC nf1iT nf1iC f2iT f2iC nf2iT nf2iC f3iT f3iC nf3iT nf3iC f4iT f4iC nf4iT nf4iC yoT yoC nyoT nyoC f0qT f0qC nf0qT nf0qC f1qT f1qC nf1qT nf1qC f2qT f2qC nf2qT nf2qC f3qT f3qC nf3qT nf3qC f4qT f4qC nf4qT nf4qC mf0T mf1T mf2T mf3T mf4T mf0C mf1C mf2C mf3C mf4C mn0T mn1T mn2T mn3T mn4T mn0C mn1C mn2C mn3C mn4C L0 L1 L2 L3 nsub psub
+XP1 mf0T f4iT f4iC L1 nsub psub PASS
+XP2 mf0T f4qT f4qC L1 nsub psub PASS
+XP3 mf1T nf4iT nf4iC L1 nsub psub PASS
+XP4 mf1T nf4qT nf4qC L1 nsub psub PASS
+XP5 mf2T f3iT f3iC mf1T nsub psub PASS
+XP6 mf2T f3qT f3qC mf1T nsub psub PASS
+XP7 mf2T nf3iT nf3iC mf0T nsub psub PASS
+XP8 mf2T nf3qT nf3qC mf0T nsub psub PASS
+XP9 mf3T f2iT f2iC mf2T nsub psub PASS
+XP10 mf3T f2qT f2qC mf2T nsub psub PASS
+XP11 mf3T nf2iT nf2iC mf1T nsub psub PASS
+XP12 mf3T nf2qT nf2qC mf1T nsub psub PASS
+XP13 mf4T f1iT f1iC mf3T nsub psub PASS
+XP14 mf4T f1qT f1qC mf3T nsub psub PASS
+XP15 mf4T nf1iT nf1iC mf2T nsub psub PASS
+XP16 mf4T nf1qT nf1qC mf2T nsub psub PASS
+XP17 yoT f0iT f0iC mf3T nsub psub PASS
+XP18 yoT f0qT f0qC mf3T nsub psub PASS
+XP19 yoT nf0iT nf0iC mf4T nsub psub PASS
+XP20 yoT nf0qT nf0qC mf4T nsub psub PASS
+XP21 mf0C f4iT f4iC L3 nsub psub PASS
+XP22 mf0C f4qT f4qC L3 nsub psub PASS
+XP23 mf1C nf4iT nf4iC L3 nsub psub PASS
+XP24 mf1C nf4qT nf4qC L3 nsub psub PASS
+XP25 mf2C f3iT f3iC mf1C nsub psub PASS
+XP26 mf2C f3qT f3qC mf1C nsub psub PASS
+XP27 mf2C nf3iT nf3iC mf0C nsub psub PASS
+XP28 mf2C nf3qT nf3qC mf0C nsub psub PASS
+XP29 mf3C f2iT f2iC mf2C nsub psub PASS
+XP30 mf3C f2qT f2qC mf2C nsub psub PASS
+XP31 mf3C nf2iT nf2iC mf1C nsub psub PASS
+XP32 mf3C nf2qT nf2qC mf1C nsub psub PASS
+XP33 mf4C f1iT f1iC mf3C nsub psub PASS
+XP34 mf4C f1qT f1qC mf3C nsub psub PASS
+XP35 mf4C nf1iT nf1iC mf2C nsub psub PASS
+XP36 mf4C nf1qT nf1qC mf2C nsub psub PASS
+XP37 yoC f0iT f0iC mf3C nsub psub PASS
+XP38 yoC f0qT f0qC mf3C nsub psub PASS
+XP39 yoC nf0iT nf0iC mf4C nsub psub PASS
+XP40 yoC nf0qT nf0qC mf4C nsub psub PASS
+XP41 mn0T nf4iT nf4iC L1 nsub psub PASS
+XP42 mn0T nf4qT nf4qC L1 nsub psub PASS
+XP43 mn1T f4iT f4iC L1 nsub psub PASS
+XP44 mn1T f4qT f4qC L1 nsub psub PASS
+XP45 mn2T f3iT f3iC mn1T nsub psub PASS
+XP46 mn2T f3qT f3qC mn1T nsub psub PASS
+XP47 mn2T nf3iT nf3iC mn0T nsub psub PASS
+XP48 mn2T nf3qT nf3qC mn0T nsub psub PASS
+XP49 mn3T f2iT f2iC mn2T nsub psub PASS
+XP50 mn3T f2qT f2qC mn2T nsub psub PASS
+XP51 mn3T nf2iT nf2iC mn1T nsub psub PASS
+XP52 mn3T nf2qT nf2qC mn1T nsub psub PASS
+XP53 mn4T f1iT f1iC mn3T nsub psub PASS
+XP54 mn4T f1qT f1qC mn3T nsub psub PASS
+XP55 mn4T nf1iT nf1iC mn2T nsub psub PASS
+XP56 mn4T nf1qT nf1qC mn2T nsub psub PASS
+XP57 nyoT f0iT f0iC mn3T nsub psub PASS
+XP58 nyoT f0qT f0qC mn3T nsub psub PASS
+XP59 nyoT nf0iT nf0iC mn4T nsub psub PASS
+XP60 nyoT nf0qT nf0qC mn4T nsub psub PASS
+XP61 mn0C nf4iT nf4iC L3 nsub psub PASS
+XP62 mn0C nf4qT nf4qC L3 nsub psub PASS
+XP63 mn1C f4iT f4iC L3 nsub psub PASS
+XP64 mn1C f4qT f4qC L3 nsub psub PASS
+XP65 mn2C f3iT f3iC mn1C nsub psub PASS
+XP66 mn2C f3qT f3qC mn1C nsub psub PASS
+XP67 mn2C nf3iT nf3iC mn0C nsub psub PASS
+XP68 mn2C nf3qT nf3qC mn0C nsub psub PASS
+XP69 mn3C f2iT f2iC mn2C nsub psub PASS
+XP70 mn3C f2qT f2qC mn2C nsub psub PASS
+XP71 mn3C nf2iT nf2iC mn1C nsub psub PASS
+XP72 mn3C nf2qT nf2qC mn1C nsub psub PASS
+XP73 mn4C f1iT f1iC mn3C nsub psub PASS
+XP74 mn4C f1qT f1qC mn3C nsub psub PASS
+XP75 mn4C nf1iT nf1iC mn2C nsub psub PASS
+XP76 mn4C nf1qT nf1qC mn2C nsub psub PASS
+XP77 nyoC f0iT f0iC mn3C nsub psub PASS
+XP78 nyoC f0qT f0qC mn3C nsub psub PASS
+XP79 nyoC nf0iT nf0iC mn4C nsub psub PASS
+XP80 nyoC nf0qT nf0qC mn4C nsub psub PASS
+.ENDS W_GF3
+
+.SUBCKT W_GNEWN25 f0iT f0iC nf0iT nf0iC f1iT f1iC nf1iT nf1iC f2iT f2iC nf2iT nf2iC f3iT f3iC nf3iT nf3iC yoT yoC nyoT nyoC f0qT f0qC nf0qT nf0qC f1qT f1qC nf1qT nf1qC f2qT f2qC nf2qT nf2qC f3qT f3qC nf3qT nf3qC mf0T mf1T mf2T mf0C mf1C mf2C mn0T mn1T mn2T mn0C mn1C mn2C L0 L1 L2 L3 nsub psub
+XP1 mf0T nf0iT nf0iC L1 nsub psub PASS
+XP2 mf0T nf0qT nf0qC L1 nsub psub PASS
+XP3 mf1T nf1iT nf1iC L1 nsub psub PASS
+XP4 mf1T nf1qT nf1qC L1 nsub psub PASS
+XP5 mf2T f3iT f3iC mf1T nsub psub PASS
+XP6 mf2T f3qT f3qC mf1T nsub psub PASS
+XP7 mf2T nf3iT nf3iC mf0T nsub psub PASS
+XP8 mf2T nf3qT nf3qC mf0T nsub psub PASS
+XP9 yoT nf2iT nf2iC mf2T nsub psub PASS
+XP10 yoT nf2qT nf2qC mf2T nsub psub PASS
+XP11 mf0C nf0iT nf0iC L3 nsub psub PASS
+XP12 mf0C nf0qT nf0qC L3 nsub psub PASS
+XP13 mf1C nf1iT nf1iC L3 nsub psub PASS
+XP14 mf1C nf1qT nf1qC L3 nsub psub PASS
+XP15 mf2C f3iT f3iC mf1C nsub psub PASS
+XP16 mf2C f3qT f3qC mf1C nsub psub PASS
+XP17 mf2C nf3iT nf3iC mf0C nsub psub PASS
+XP18 mf2C nf3qT nf3qC mf0C nsub psub PASS
+XP19 yoC nf2iT nf2iC mf2C nsub psub PASS
+XP20 yoC nf2qT nf2qC mf2C nsub psub PASS
+XP21 mn0T f0iT f0iC L1 nsub psub PASS
+XP22 mn0T f0qT f0qC L1 nsub psub PASS
+XP23 mn1T f1iT f1iC L1 nsub psub PASS
+XP24 mn1T f1qT f1qC L1 nsub psub PASS
+XP25 mn2T f3iT f3iC mn1T nsub psub PASS
+XP26 mn2T f3qT f3qC mn1T nsub psub PASS
+XP27 mn2T nf3iT nf3iC mn0T nsub psub PASS
+XP28 mn2T nf3qT nf3qC mn0T nsub psub PASS
+XP29 nyoT f2iT f2iC L1 nsub psub PASS
+XP30 nyoT f2qT f2qC L1 nsub psub PASS
+XP31 nyoT nf2iT nf2iC mn2T nsub psub PASS
+XP32 nyoT nf2qT nf2qC mn2T nsub psub PASS
+XP33 mn0C f0iT f0iC L3 nsub psub PASS
+XP34 mn0C f0qT f0qC L3 nsub psub PASS
+XP35 mn1C f1iT f1iC L3 nsub psub PASS
+XP36 mn1C f1qT f1qC L3 nsub psub PASS
+XP37 mn2C f3iT f3iC mn1C nsub psub PASS
+XP38 mn2C f3qT f3qC mn1C nsub psub PASS
+XP39 mn2C nf3iT nf3iC mn0C nsub psub PASS
+XP40 mn2C nf3qT nf3qC mn0C nsub psub PASS
+XP41 nyoC f2iT f2iC L3 nsub psub PASS
+XP42 nyoC f2qT f2qC L3 nsub psub PASS
+XP43 nyoC nf2iT nf2iC mn2C nsub psub PASS
+XP44 nyoC nf2qT nf2qC mn2C nsub psub PASS
+.ENDS W_GNEWN25
+
+.SUBCKT W_GNEWN26 f0iT f0iC nf0iT nf0iC f1iT f1iC nf1iT nf1iC f2iT f2iC nf2iT nf2iC f3iT f3iC nf3iT nf3iC yoT yoC nyoT nyoC f0qT f0qC nf0qT nf0qC f1qT f1qC nf1qT nf1qC f2qT f2qC nf2qT nf2qC f3qT f3qC nf3qT nf3qC mf0T mf1T mf2T mf0C mf1C mf2C mn0T mn1T mn2T mn0C mn1C mn2C L0 L1 L2 L3 nsub psub
+XP1 mf0T f1iT f1iC L1 nsub psub PASS
+XP2 mf0T f1qT f1qC L1 nsub psub PASS
+XP3 mf1T f0iT f0iC L1 nsub psub PASS
+XP4 mf1T f0qT f0qC L1 nsub psub PASS
+XP5 mf2T f2iT f2iC mf1T nsub psub PASS
+XP6 mf2T f2qT f2qC mf1T nsub psub PASS
+XP7 mf2T nf2iT nf2iC mf0T nsub psub PASS
+XP8 mf2T nf2qT nf2qC mf0T nsub psub PASS
+XP9 yoT f3iT f3iC mf2T nsub psub PASS
+XP10 yoT f3qT f3qC mf2T nsub psub PASS
+XP11 mf0C f1iT f1iC L3 nsub psub PASS
+XP12 mf0C f1qT f1qC L3 nsub psub PASS
+XP13 mf1C f0iT f0iC L3 nsub psub PASS
+XP14 mf1C f0qT f0qC L3 nsub psub PASS
+XP15 mf2C f2iT f2iC mf1C nsub psub PASS
+XP16 mf2C f2qT f2qC mf1C nsub psub PASS
+XP17 mf2C nf2iT nf2iC mf0C nsub psub PASS
+XP18 mf2C nf2qT nf2qC mf0C nsub psub PASS
+XP19 yoC f3iT f3iC mf2C nsub psub PASS
+XP20 yoC f3qT f3qC mf2C nsub psub PASS
+XP21 mn0T nf1iT nf1iC L1 nsub psub PASS
+XP22 mn0T nf1qT nf1qC L1 nsub psub PASS
+XP23 mn1T nf0iT nf0iC L1 nsub psub PASS
+XP24 mn1T nf0qT nf0qC L1 nsub psub PASS
+XP25 mn2T f2iT f2iC mn1T nsub psub PASS
+XP26 mn2T f2qT f2qC mn1T nsub psub PASS
+XP27 mn2T nf2iT nf2iC mn0T nsub psub PASS
+XP28 mn2T nf2qT nf2qC mn0T nsub psub PASS
+XP29 nyoT f3iT f3iC mn2T nsub psub PASS
+XP30 nyoT f3qT f3qC mn2T nsub psub PASS
+XP31 nyoT nf3iT nf3iC L1 nsub psub PASS
+XP32 nyoT nf3qT nf3qC L1 nsub psub PASS
+XP33 mn0C nf1iT nf1iC L3 nsub psub PASS
+XP34 mn0C nf1qT nf1qC L3 nsub psub PASS
+XP35 mn1C nf0iT nf0iC L3 nsub psub PASS
+XP36 mn1C nf0qT nf0qC L3 nsub psub PASS
+XP37 mn2C f2iT f2iC mn1C nsub psub PASS
+XP38 mn2C f2qT f2qC mn1C nsub psub PASS
+XP39 mn2C nf2iT nf2iC mn0C nsub psub PASS
+XP40 mn2C nf2qT nf2qC mn0C nsub psub PASS
+XP41 nyoC f3iT f3iC mn2C nsub psub PASS
+XP42 nyoC f3qT f3qC mn2C nsub psub PASS
+XP43 nyoC nf3iT nf3iC L3 nsub psub PASS
+XP44 nyoC nf3qT nf3qC L3 nsub psub PASS
+.ENDS W_GNEWN26
+
+.SUBCKT W_GNEWN28 f0iT f0iC nf0iT nf0iC f1iT f1iC nf1iT nf1iC f2iT f2iC nf2iT nf2iC f3iT f3iC nf3iT nf3iC yoT yoC nyoT nyoC f0qT f0qC nf0qT nf0qC f1qT f1qC nf1qT nf1qC f2qT f2qC nf2qT nf2qC f3qT f3qC nf3qT nf3qC mf0T mf1T mf2T mf0C mf1C mf2C mn0T mn1T mn2T mn0C mn1C mn2C L0 L1 L2 L3 nsub psub
+XP1 mf0T f1iT f1iC L1 nsub psub PASS
+XP2 mf0T f1qT f1qC L1 nsub psub PASS
+XP3 mf1T nf0iT nf0iC mf0T nsub psub PASS
+XP4 mf1T nf0qT nf0qC mf0T nsub psub PASS
+XP5 mf2T f2iT f2iC L1 nsub psub PASS
+XP6 mf2T f2qT f2qC L1 nsub psub PASS
+XP7 mf2T nf2iT nf2iC mf1T nsub psub PASS
+XP8 mf2T nf2qT nf2qC mf1T nsub psub PASS
+XP9 yoT nf3iT nf3iC mf2T nsub psub PASS
+XP10 yoT nf3qT nf3qC mf2T nsub psub PASS
+XP11 mf0C f1iT f1iC L3 nsub psub PASS
+XP12 mf0C f1qT f1qC L3 nsub psub PASS
+XP13 mf1C nf0iT nf0iC mf0C nsub psub PASS
+XP14 mf1C nf0qT nf0qC mf0C nsub psub PASS
+XP15 mf2C f2iT f2iC L3 nsub psub PASS
+XP16 mf2C f2qT f2qC L3 nsub psub PASS
+XP17 mf2C nf2iT nf2iC mf1C nsub psub PASS
+XP18 mf2C nf2qT nf2qC mf1C nsub psub PASS
+XP19 yoC nf3iT nf3iC mf2C nsub psub PASS
+XP20 yoC nf3qT nf3qC mf2C nsub psub PASS
+XP21 mn0T nf1iT nf1iC L1 nsub psub PASS
+XP22 mn0T nf1qT nf1qC L1 nsub psub PASS
+XP23 mn1T f0iT f0iC L1 nsub psub PASS
+XP24 mn1T f0qT f0qC L1 nsub psub PASS
+XP25 mn1T nf0iT nf0iC mn0T nsub psub PASS
+XP26 mn1T nf0qT nf0qC mn0T nsub psub PASS
+XP27 mn2T nf2iT nf2iC mn1T nsub psub PASS
+XP28 mn2T nf2qT nf2qC mn1T nsub psub PASS
+XP29 nyoT f3iT f3iC L1 nsub psub PASS
+XP30 nyoT f3qT f3qC L1 nsub psub PASS
+XP31 nyoT nf3iT nf3iC mn2T nsub psub PASS
+XP32 nyoT nf3qT nf3qC mn2T nsub psub PASS
+XP33 mn0C nf1iT nf1iC L3 nsub psub PASS
+XP34 mn0C nf1qT nf1qC L3 nsub psub PASS
+XP35 mn1C f0iT f0iC L3 nsub psub PASS
+XP36 mn1C f0qT f0qC L3 nsub psub PASS
+XP37 mn1C nf0iT nf0iC mn0C nsub psub PASS
+XP38 mn1C nf0qT nf0qC mn0C nsub psub PASS
+XP39 mn2C nf2iT nf2iC mn1C nsub psub PASS
+XP40 mn2C nf2qT nf2qC mn1C nsub psub PASS
+XP41 nyoC f3iT f3iC L3 nsub psub PASS
+XP42 nyoC f3qT f3qC L3 nsub psub PASS
+XP43 nyoC nf3iT nf3iC mn2C nsub psub PASS
+XP44 nyoC nf3qT nf3qC mn2C nsub psub PASS
+.ENDS W_GNEWN28
+
+.SUBCKT W_GNEWN29 f0iT f0iC nf0iT nf0iC f1iT f1iC nf1iT nf1iC f2iT f2iC nf2iT nf2iC f3iT f3iC nf3iT nf3iC yoT yoC nyoT nyoC f0qT f0qC nf0qT nf0qC f1qT f1qC nf1qT nf1qC f2qT f2qC nf2qT nf2qC f3qT f3qC nf3qT nf3qC mf0T mf1T mf2T mf0C mf1C mf2C mn0T mn1T mn2T mn0C mn1C mn2C L0 L1 L2 L3 nsub psub
+XP1 mf0T f1iT f1iC L1 nsub psub PASS
+XP2 mf0T f1qT f1qC L1 nsub psub PASS
+XP3 mf1T f0iT f0iC L1 nsub psub PASS
+XP4 mf1T f0qT f0qC L1 nsub psub PASS
+XP5 mf2T f2iT f2iC mf1T nsub psub PASS
+XP6 mf2T f2qT f2qC mf1T nsub psub PASS
+XP7 mf2T nf2iT nf2iC mf0T nsub psub PASS
+XP8 mf2T nf2qT nf2qC mf0T nsub psub PASS
+XP9 yoT f3iT f3iC mf2T nsub psub PASS
+XP10 yoT f3qT f3qC mf2T nsub psub PASS
+XP11 mf0C f1iT f1iC L3 nsub psub PASS
+XP12 mf0C f1qT f1qC L3 nsub psub PASS
+XP13 mf1C f0iT f0iC L3 nsub psub PASS
+XP14 mf1C f0qT f0qC L3 nsub psub PASS
+XP15 mf2C f2iT f2iC mf1C nsub psub PASS
+XP16 mf2C f2qT f2qC mf1C nsub psub PASS
+XP17 mf2C nf2iT nf2iC mf0C nsub psub PASS
+XP18 mf2C nf2qT nf2qC mf0C nsub psub PASS
+XP19 yoC f3iT f3iC mf2C nsub psub PASS
+XP20 yoC f3qT f3qC mf2C nsub psub PASS
+XP21 mn0T nf1iT nf1iC L1 nsub psub PASS
+XP22 mn0T nf1qT nf1qC L1 nsub psub PASS
+XP23 mn1T nf0iT nf0iC L1 nsub psub PASS
+XP24 mn1T nf0qT nf0qC L1 nsub psub PASS
+XP25 mn2T f2iT f2iC mn1T nsub psub PASS
+XP26 mn2T f2qT f2qC mn1T nsub psub PASS
+XP27 mn2T nf2iT nf2iC mn0T nsub psub PASS
+XP28 mn2T nf2qT nf2qC mn0T nsub psub PASS
+XP29 nyoT f3iT f3iC mn2T nsub psub PASS
+XP30 nyoT f3qT f3qC mn2T nsub psub PASS
+XP31 nyoT nf3iT nf3iC L1 nsub psub PASS
+XP32 nyoT nf3qT nf3qC L1 nsub psub PASS
+XP33 mn0C nf1iT nf1iC L3 nsub psub PASS
+XP34 mn0C nf1qT nf1qC L3 nsub psub PASS
+XP35 mn1C nf0iT nf0iC L3 nsub psub PASS
+XP36 mn1C nf0qT nf0qC L3 nsub psub PASS
+XP37 mn2C f2iT f2iC mn1C nsub psub PASS
+XP38 mn2C f2qT f2qC mn1C nsub psub PASS
+XP39 mn2C nf2iT nf2iC mn0C nsub psub PASS
+XP40 mn2C nf2qT nf2qC mn0C nsub psub PASS
+XP41 nyoC f3iT f3iC mn2C nsub psub PASS
+XP42 nyoC f3qT f3qC mn2C nsub psub PASS
+XP43 nyoC nf3iT nf3iC L3 nsub psub PASS
+XP44 nyoC nf3qT nf3qC L3 nsub psub PASS
+.ENDS W_GNEWN29
+
+.SUBCKT W_GNEWN30 f0iT f0iC nf0iT nf0iC f1iT f1iC nf1iT nf1iC f2iT f2iC nf2iT nf2iC f3iT f3iC nf3iT nf3iC yoT yoC nyoT nyoC f0qT f0qC nf0qT nf0qC f1qT f1qC nf1qT nf1qC f2qT f2qC nf2qT nf2qC f3qT f3qC nf3qT nf3qC mf0T mf1T mf2T mf0C mf1C mf2C mn0T mn1T mn2T mn0C mn1C mn2C L0 L1 L2 L3 nsub psub
+XP1 mf0T nf0iT nf0iC L1 nsub psub PASS
+XP2 mf0T nf0qT nf0qC L1 nsub psub PASS
+XP3 mf1T nf1iT nf1iC L1 nsub psub PASS
+XP4 mf1T nf1qT nf1qC L1 nsub psub PASS
+XP5 mf2T f3iT f3iC mf1T nsub psub PASS
+XP6 mf2T f3qT f3qC mf1T nsub psub PASS
+XP7 mf2T nf3iT nf3iC mf0T nsub psub PASS
+XP8 mf2T nf3qT nf3qC mf0T nsub psub PASS
+XP9 yoT nf2iT nf2iC mf2T nsub psub PASS
+XP10 yoT nf2qT nf2qC mf2T nsub psub PASS
+XP11 mf0C nf0iT nf0iC L3 nsub psub PASS
+XP12 mf0C nf0qT nf0qC L3 nsub psub PASS
+XP13 mf1C nf1iT nf1iC L3 nsub psub PASS
+XP14 mf1C nf1qT nf1qC L3 nsub psub PASS
+XP15 mf2C f3iT f3iC mf1C nsub psub PASS
+XP16 mf2C f3qT f3qC mf1C nsub psub PASS
+XP17 mf2C nf3iT nf3iC mf0C nsub psub PASS
+XP18 mf2C nf3qT nf3qC mf0C nsub psub PASS
+XP19 yoC nf2iT nf2iC mf2C nsub psub PASS
+XP20 yoC nf2qT nf2qC mf2C nsub psub PASS
+XP21 mn0T f0iT f0iC L1 nsub psub PASS
+XP22 mn0T f0qT f0qC L1 nsub psub PASS
+XP23 mn1T f1iT f1iC L1 nsub psub PASS
+XP24 mn1T f1qT f1qC L1 nsub psub PASS
+XP25 mn2T f3iT f3iC mn1T nsub psub PASS
+XP26 mn2T f3qT f3qC mn1T nsub psub PASS
+XP27 mn2T nf3iT nf3iC mn0T nsub psub PASS
+XP28 mn2T nf3qT nf3qC mn0T nsub psub PASS
+XP29 nyoT f2iT f2iC L1 nsub psub PASS
+XP30 nyoT f2qT f2qC L1 nsub psub PASS
+XP31 nyoT nf2iT nf2iC mn2T nsub psub PASS
+XP32 nyoT nf2qT nf2qC mn2T nsub psub PASS
+XP33 mn0C f0iT f0iC L3 nsub psub PASS
+XP34 mn0C f0qT f0qC L3 nsub psub PASS
+XP35 mn1C f1iT f1iC L3 nsub psub PASS
+XP36 mn1C f1qT f1qC L3 nsub psub PASS
+XP37 mn2C f3iT f3iC mn1C nsub psub PASS
+XP38 mn2C f3qT f3qC mn1C nsub psub PASS
+XP39 mn2C nf3iT nf3iC mn0C nsub psub PASS
+XP40 mn2C nf3qT nf3qC mn0C nsub psub PASS
+XP41 nyoC f2iT f2iC L3 nsub psub PASS
+XP42 nyoC f2qT f2qC L3 nsub psub PASS
+XP43 nyoC nf2iT nf2iC mn2C nsub psub PASS
+XP44 nyoC nf2qT nf2qC mn2C nsub psub PASS
+.ENDS W_GNEWN30
+
+.SUBCKT W_GNEWN32 f0iT f0iC nf0iT nf0iC f1iT f1iC nf1iT nf1iC yoT yoC nyoT nyoC f0qT f0qC nf0qT nf0qC f1qT f1qC nf1qT nf1qC mf0T mf0C mn0T mn0C L0 L1 L2 L3 nsub psub
+XP1 mf0T nf1iT nf1iC L1 nsub psub PASS
+XP2 mf0T nf1qT nf1qC L1 nsub psub PASS
+XP3 yoT nf0iT nf0iC mf0T nsub psub PASS
+XP4 yoT nf0qT nf0qC mf0T nsub psub PASS
+XP5 mf0C nf1iT nf1iC L3 nsub psub PASS
+XP6 mf0C nf1qT nf1qC L3 nsub psub PASS
+XP7 yoC nf0iT nf0iC mf0C nsub psub PASS
+XP8 yoC nf0qT nf0qC mf0C nsub psub PASS
+XP9 mn0T f1iT f1iC L1 nsub psub PASS
+XP10 mn0T f1qT f1qC L1 nsub psub PASS
+XP11 nyoT f0iT f0iC L1 nsub psub PASS
+XP12 nyoT f0qT f0qC L1 nsub psub PASS
+XP13 nyoT nf0iT nf0iC mn0T nsub psub PASS
+XP14 nyoT nf0qT nf0qC mn0T nsub psub PASS
+XP15 mn0C f1iT f1iC L3 nsub psub PASS
+XP16 mn0C f1qT f1qC L3 nsub psub PASS
+XP17 nyoC f0iT f0iC L3 nsub psub PASS
+XP18 nyoC f0qT f0qC L3 nsub psub PASS
+XP19 nyoC nf0iT nf0iC mn0C nsub psub PASS
+XP20 nyoC nf0qT nf0qC mn0C nsub psub PASS
+.ENDS W_GNEWN32
+
+.SUBCKT W_GNEWN33 f0iT f0iC nf0iT nf0iC f1iT f1iC nf1iT nf1iC f2iT f2iC nf2iT nf2iC f3iT f3iC nf3iT nf3iC f4iT f4iC nf4iT nf4iC yoT yoC nyoT nyoC f0qT f0qC nf0qT nf0qC f1qT f1qC nf1qT nf1qC f2qT f2qC nf2qT nf2qC f3qT f3qC nf3qT nf3qC f4qT f4qC nf4qT nf4qC mf0T mf1T mf2T mf3T mf0C mf1C mf2C mf3C mn0T mn1T mn2T mn3T mn0C mn1C mn2C mn3C L0 L1 L2 L3 nsub psub
+XP1 mf0T f1iT f1iC L1 nsub psub PASS
+XP2 mf0T f1qT f1qC L1 nsub psub PASS
+XP3 mf1T f0iT f0iC mf0T nsub psub PASS
+XP4 mf1T f0qT f0qC mf0T nsub psub PASS
+XP5 mf1T nf0iT nf0iC L1 nsub psub PASS
+XP6 mf1T nf0qT nf0qC L1 nsub psub PASS
+XP7 mf2T nf3iT nf3iC mf1T nsub psub PASS
+XP8 mf2T nf3qT nf3qC mf1T nsub psub PASS
+XP9 mf3T f2iT f2iC L1 nsub psub PASS
+XP10 mf3T f2qT f2qC L1 nsub psub PASS
+XP11 mf3T nf2iT nf2iC mf2T nsub psub PASS
+XP12 mf3T nf2qT nf2qC mf2T nsub psub PASS
+XP13 yoT nf4iT nf4iC mf3T nsub psub PASS
+XP14 yoT nf4qT nf4qC mf3T nsub psub PASS
+XP15 mf0C f1iT f1iC L3 nsub psub PASS
+XP16 mf0C f1qT f1qC L3 nsub psub PASS
+XP17 mf1C f0iT f0iC mf0C nsub psub PASS
+XP18 mf1C f0qT f0qC mf0C nsub psub PASS
+XP19 mf1C nf0iT nf0iC L3 nsub psub PASS
+XP20 mf1C nf0qT nf0qC L3 nsub psub PASS
+XP21 mf2C nf3iT nf3iC mf1C nsub psub PASS
+XP22 mf2C nf3qT nf3qC mf1C nsub psub PASS
+XP23 mf3C f2iT f2iC L3 nsub psub PASS
+XP24 mf3C f2qT f2qC L3 nsub psub PASS
+XP25 mf3C nf2iT nf2iC mf2C nsub psub PASS
+XP26 mf3C nf2qT nf2qC mf2C nsub psub PASS
+XP27 yoC nf4iT nf4iC mf3C nsub psub PASS
+XP28 yoC nf4qT nf4qC mf3C nsub psub PASS
+XP29 mn0T nf1iT nf1iC L1 nsub psub PASS
+XP30 mn0T nf1qT nf1qC L1 nsub psub PASS
+XP31 mn1T f0iT f0iC mn0T nsub psub PASS
+XP32 mn1T f0qT f0qC mn0T nsub psub PASS
+XP33 mn2T f3iT f3iC L1 nsub psub PASS
+XP34 mn2T f3qT f3qC L1 nsub psub PASS
+XP35 mn2T nf3iT nf3iC mn1T nsub psub PASS
+XP36 mn2T nf3qT nf3qC mn1T nsub psub PASS
+XP37 mn3T nf2iT nf2iC mn2T nsub psub PASS
+XP38 mn3T nf2qT nf2qC mn2T nsub psub PASS
+XP39 nyoT f4iT f4iC L1 nsub psub PASS
+XP40 nyoT f4qT f4qC L1 nsub psub PASS
+XP41 nyoT nf4iT nf4iC mn3T nsub psub PASS
+XP42 nyoT nf4qT nf4qC mn3T nsub psub PASS
+XP43 mn0C nf1iT nf1iC L3 nsub psub PASS
+XP44 mn0C nf1qT nf1qC L3 nsub psub PASS
+XP45 mn1C f0iT f0iC mn0C nsub psub PASS
+XP46 mn1C f0qT f0qC mn0C nsub psub PASS
+XP47 mn2C f3iT f3iC L3 nsub psub PASS
+XP48 mn2C f3qT f3qC L3 nsub psub PASS
+XP49 mn2C nf3iT nf3iC mn1C nsub psub PASS
+XP50 mn2C nf3qT nf3qC mn1C nsub psub PASS
+XP51 mn3C nf2iT nf2iC mn2C nsub psub PASS
+XP52 mn3C nf2qT nf2qC mn2C nsub psub PASS
+XP53 nyoC f4iT f4iC L3 nsub psub PASS
+XP54 nyoC f4qT f4qC L3 nsub psub PASS
+XP55 nyoC nf4iT nf4iC mn3C nsub psub PASS
+XP56 nyoC nf4qT nf4qC mn3C nsub psub PASS
+.ENDS W_GNEWN33
+
+.SUBCKT W_GNEWN34 f0iT f0iC nf0iT nf0iC f1iT f1iC nf1iT nf1iC yoT yoC nyoT nyoC f0qT f0qC nf0qT nf0qC f1qT f1qC nf1qT nf1qC mf0T mf0C mn0T mn0C L0 L1 L2 L3 nsub psub
+XP1 mf0T nf1iT nf1iC L1 nsub psub PASS
+XP2 mf0T nf1qT nf1qC L1 nsub psub PASS
+XP3 yoT nf0iT nf0iC mf0T nsub psub PASS
+XP4 yoT nf0qT nf0qC mf0T nsub psub PASS
+XP5 mf0C nf1iT nf1iC L3 nsub psub PASS
+XP6 mf0C nf1qT nf1qC L3 nsub psub PASS
+XP7 yoC nf0iT nf0iC mf0C nsub psub PASS
+XP8 yoC nf0qT nf0qC mf0C nsub psub PASS
+XP9 mn0T f1iT f1iC L1 nsub psub PASS
+XP10 mn0T f1qT f1qC L1 nsub psub PASS
+XP11 nyoT f0iT f0iC L1 nsub psub PASS
+XP12 nyoT f0qT f0qC L1 nsub psub PASS
+XP13 nyoT nf0iT nf0iC mn0T nsub psub PASS
+XP14 nyoT nf0qT nf0qC mn0T nsub psub PASS
+XP15 mn0C f1iT f1iC L3 nsub psub PASS
+XP16 mn0C f1qT f1qC L3 nsub psub PASS
+XP17 nyoC f0iT f0iC L3 nsub psub PASS
+XP18 nyoC f0qT f0qC L3 nsub psub PASS
+XP19 nyoC nf0iT nf0iC mn0C nsub psub PASS
+XP20 nyoC nf0qT nf0qC mn0C nsub psub PASS
+.ENDS W_GNEWN34
+
+.SUBCKT W_GNEWN35 f0iT f0iC nf0iT nf0iC f1iT f1iC nf1iT nf1iC f2iT f2iC nf2iT nf2iC f3iT f3iC nf3iT nf3iC yoT yoC nyoT nyoC f0qT f0qC nf0qT nf0qC f1qT f1qC nf1qT nf1qC f2qT f2qC nf2qT nf2qC f3qT f3qC nf3qT nf3qC mf0T mf1T mf2T mf0C mf1C mf2C mn0T mn1T mn2T mn0C mn1C mn2C L0 L1 L2 L3 nsub psub
+XP1 mf0T f1iT f1iC L1 nsub psub PASS
+XP2 mf0T f1qT f1qC L1 nsub psub PASS
+XP3 mf1T f0iT f0iC L1 nsub psub PASS
+XP4 mf1T f0qT f0qC L1 nsub psub PASS
+XP5 mf2T f2iT f2iC mf1T nsub psub PASS
+XP6 mf2T f2qT f2qC mf1T nsub psub PASS
+XP7 mf2T nf2iT nf2iC mf0T nsub psub PASS
+XP8 mf2T nf2qT nf2qC mf0T nsub psub PASS
+XP9 yoT f3iT f3iC mf2T nsub psub PASS
+XP10 yoT f3qT f3qC mf2T nsub psub PASS
+XP11 mf0C f1iT f1iC L3 nsub psub PASS
+XP12 mf0C f1qT f1qC L3 nsub psub PASS
+XP13 mf1C f0iT f0iC L3 nsub psub PASS
+XP14 mf1C f0qT f0qC L3 nsub psub PASS
+XP15 mf2C f2iT f2iC mf1C nsub psub PASS
+XP16 mf2C f2qT f2qC mf1C nsub psub PASS
+XP17 mf2C nf2iT nf2iC mf0C nsub psub PASS
+XP18 mf2C nf2qT nf2qC mf0C nsub psub PASS
+XP19 yoC f3iT f3iC mf2C nsub psub PASS
+XP20 yoC f3qT f3qC mf2C nsub psub PASS
+XP21 mn0T nf1iT nf1iC L1 nsub psub PASS
+XP22 mn0T nf1qT nf1qC L1 nsub psub PASS
+XP23 mn1T nf0iT nf0iC L1 nsub psub PASS
+XP24 mn1T nf0qT nf0qC L1 nsub psub PASS
+XP25 mn2T f2iT f2iC mn1T nsub psub PASS
+XP26 mn2T f2qT f2qC mn1T nsub psub PASS
+XP27 mn2T nf2iT nf2iC mn0T nsub psub PASS
+XP28 mn2T nf2qT nf2qC mn0T nsub psub PASS
+XP29 nyoT f3iT f3iC mn2T nsub psub PASS
+XP30 nyoT f3qT f3qC mn2T nsub psub PASS
+XP31 nyoT nf3iT nf3iC L1 nsub psub PASS
+XP32 nyoT nf3qT nf3qC L1 nsub psub PASS
+XP33 mn0C nf1iT nf1iC L3 nsub psub PASS
+XP34 mn0C nf1qT nf1qC L3 nsub psub PASS
+XP35 mn1C nf0iT nf0iC L3 nsub psub PASS
+XP36 mn1C nf0qT nf0qC L3 nsub psub PASS
+XP37 mn2C f2iT f2iC mn1C nsub psub PASS
+XP38 mn2C f2qT f2qC mn1C nsub psub PASS
+XP39 mn2C nf2iT nf2iC mn0C nsub psub PASS
+XP40 mn2C nf2qT nf2qC mn0C nsub psub PASS
+XP41 nyoC f3iT f3iC mn2C nsub psub PASS
+XP42 nyoC f3qT f3qC mn2C nsub psub PASS
+XP43 nyoC nf3iT nf3iC L3 nsub psub PASS
+XP44 nyoC nf3qT nf3qC L3 nsub psub PASS
+.ENDS W_GNEWN35
+
+.SUBCKT W_GNEWN36 f0iT f0iC nf0iT nf0iC f1iT f1iC nf1iT nf1iC f2iT f2iC nf2iT nf2iC f3iT f3iC nf3iT nf3iC yoT yoC nyoT nyoC f0qT f0qC nf0qT nf0qC f1qT f1qC nf1qT nf1qC f2qT f2qC nf2qT nf2qC f3qT f3qC nf3qT nf3qC mf0T mf1T mf2T mf0C mf1C mf2C mn0T mn1T mn2T mn0C mn1C mn2C L0 L1 L2 L3 nsub psub
+XP1 mf0T nf0iT nf0iC L1 nsub psub PASS
+XP2 mf0T nf0qT nf0qC L1 nsub psub PASS
+XP3 mf1T nf1iT nf1iC L1 nsub psub PASS
+XP4 mf1T nf1qT nf1qC L1 nsub psub PASS
+XP5 mf2T f3iT f3iC mf1T nsub psub PASS
+XP6 mf2T f3qT f3qC mf1T nsub psub PASS
+XP7 mf2T nf3iT nf3iC mf0T nsub psub PASS
+XP8 mf2T nf3qT nf3qC mf0T nsub psub PASS
+XP9 yoT nf2iT nf2iC mf2T nsub psub PASS
+XP10 yoT nf2qT nf2qC mf2T nsub psub PASS
+XP11 mf0C nf0iT nf0iC L3 nsub psub PASS
+XP12 mf0C nf0qT nf0qC L3 nsub psub PASS
+XP13 mf1C nf1iT nf1iC L3 nsub psub PASS
+XP14 mf1C nf1qT nf1qC L3 nsub psub PASS
+XP15 mf2C f3iT f3iC mf1C nsub psub PASS
+XP16 mf2C f3qT f3qC mf1C nsub psub PASS
+XP17 mf2C nf3iT nf3iC mf0C nsub psub PASS
+XP18 mf2C nf3qT nf3qC mf0C nsub psub PASS
+XP19 yoC nf2iT nf2iC mf2C nsub psub PASS
+XP20 yoC nf2qT nf2qC mf2C nsub psub PASS
+XP21 mn0T f0iT f0iC L1 nsub psub PASS
+XP22 mn0T f0qT f0qC L1 nsub psub PASS
+XP23 mn1T f1iT f1iC L1 nsub psub PASS
+XP24 mn1T f1qT f1qC L1 nsub psub PASS
+XP25 mn2T f3iT f3iC mn1T nsub psub PASS
+XP26 mn2T f3qT f3qC mn1T nsub psub PASS
+XP27 mn2T nf3iT nf3iC mn0T nsub psub PASS
+XP28 mn2T nf3qT nf3qC mn0T nsub psub PASS
+XP29 nyoT f2iT f2iC L1 nsub psub PASS
+XP30 nyoT f2qT f2qC L1 nsub psub PASS
+XP31 nyoT nf2iT nf2iC mn2T nsub psub PASS
+XP32 nyoT nf2qT nf2qC mn2T nsub psub PASS
+XP33 mn0C f0iT f0iC L3 nsub psub PASS
+XP34 mn0C f0qT f0qC L3 nsub psub PASS
+XP35 mn1C f1iT f1iC L3 nsub psub PASS
+XP36 mn1C f1qT f1qC L3 nsub psub PASS
+XP37 mn2C f3iT f3iC mn1C nsub psub PASS
+XP38 mn2C f3qT f3qC mn1C nsub psub PASS
+XP39 mn2C nf3iT nf3iC mn0C nsub psub PASS
+XP40 mn2C nf3qT nf3qC mn0C nsub psub PASS
+XP41 nyoC f2iT f2iC L3 nsub psub PASS
+XP42 nyoC f2qT f2qC L3 nsub psub PASS
+XP43 nyoC nf2iT nf2iC mn2C nsub psub PASS
+XP44 nyoC nf2qT nf2qC mn2C nsub psub PASS
+.ENDS W_GNEWN36
+
+.SUBCKT W_GNEWN38 f0iT f0iC nf0iT nf0iC f1iT f1iC nf1iT nf1iC yoT yoC nyoT nyoC f0qT f0qC nf0qT nf0qC f1qT f1qC nf1qT nf1qC mf0T mf0C mn0T mn0C L0 L1 L2 L3 nsub psub
+XP1 mf0T nf1iT nf1iC L1 nsub psub PASS
+XP2 mf0T nf1qT nf1qC L1 nsub psub PASS
+XP3 yoT nf0iT nf0iC mf0T nsub psub PASS
+XP4 yoT nf0qT nf0qC mf0T nsub psub PASS
+XP5 mf0C nf1iT nf1iC L3 nsub psub PASS
+XP6 mf0C nf1qT nf1qC L3 nsub psub PASS
+XP7 yoC nf0iT nf0iC mf0C nsub psub PASS
+XP8 yoC nf0qT nf0qC mf0C nsub psub PASS
+XP9 mn0T f1iT f1iC L1 nsub psub PASS
+XP10 mn0T f1qT f1qC L1 nsub psub PASS
+XP11 nyoT f0iT f0iC L1 nsub psub PASS
+XP12 nyoT f0qT f0qC L1 nsub psub PASS
+XP13 nyoT nf0iT nf0iC mn0T nsub psub PASS
+XP14 nyoT nf0qT nf0qC mn0T nsub psub PASS
+XP15 mn0C f1iT f1iC L3 nsub psub PASS
+XP16 mn0C f1qT f1qC L3 nsub psub PASS
+XP17 nyoC f0iT f0iC L3 nsub psub PASS
+XP18 nyoC f0qT f0qC L3 nsub psub PASS
+XP19 nyoC nf0iT nf0iC mn0C nsub psub PASS
+XP20 nyoC nf0qT nf0qC mn0C nsub psub PASS
+.ENDS W_GNEWN38
+
+.SUBCKT W_GNEWN39 f0iT f0iC nf0iT nf0iC f1iT f1iC nf1iT nf1iC f2iT f2iC nf2iT nf2iC f3iT f3iC nf3iT nf3iC yoT yoC nyoT nyoC f0qT f0qC nf0qT nf0qC f1qT f1qC nf1qT nf1qC f2qT f2qC nf2qT nf2qC f3qT f3qC nf3qT nf3qC mf0T mf1T mf2T mf0C mf1C mf2C mn0T mn1T mn2T mn0C mn1C mn2C L0 L1 L2 L3 nsub psub
+XP1 mf0T f1iT f1iC L1 nsub psub PASS
+XP2 mf0T f1qT f1qC L1 nsub psub PASS
+XP3 mf1T f0iT f0iC L1 nsub psub PASS
+XP4 mf1T f0qT f0qC L1 nsub psub PASS
+XP5 mf2T f2iT f2iC mf1T nsub psub PASS
+XP6 mf2T f2qT f2qC mf1T nsub psub PASS
+XP7 mf2T nf2iT nf2iC mf0T nsub psub PASS
+XP8 mf2T nf2qT nf2qC mf0T nsub psub PASS
+XP9 yoT f3iT f3iC mf2T nsub psub PASS
+XP10 yoT f3qT f3qC mf2T nsub psub PASS
+XP11 mf0C f1iT f1iC L3 nsub psub PASS
+XP12 mf0C f1qT f1qC L3 nsub psub PASS
+XP13 mf1C f0iT f0iC L3 nsub psub PASS
+XP14 mf1C f0qT f0qC L3 nsub psub PASS
+XP15 mf2C f2iT f2iC mf1C nsub psub PASS
+XP16 mf2C f2qT f2qC mf1C nsub psub PASS
+XP17 mf2C nf2iT nf2iC mf0C nsub psub PASS
+XP18 mf2C nf2qT nf2qC mf0C nsub psub PASS
+XP19 yoC f3iT f3iC mf2C nsub psub PASS
+XP20 yoC f3qT f3qC mf2C nsub psub PASS
+XP21 mn0T nf1iT nf1iC L1 nsub psub PASS
+XP22 mn0T nf1qT nf1qC L1 nsub psub PASS
+XP23 mn1T nf0iT nf0iC L1 nsub psub PASS
+XP24 mn1T nf0qT nf0qC L1 nsub psub PASS
+XP25 mn2T f2iT f2iC mn1T nsub psub PASS
+XP26 mn2T f2qT f2qC mn1T nsub psub PASS
+XP27 mn2T nf2iT nf2iC mn0T nsub psub PASS
+XP28 mn2T nf2qT nf2qC mn0T nsub psub PASS
+XP29 nyoT f3iT f3iC mn2T nsub psub PASS
+XP30 nyoT f3qT f3qC mn2T nsub psub PASS
+XP31 nyoT nf3iT nf3iC L1 nsub psub PASS
+XP32 nyoT nf3qT nf3qC L1 nsub psub PASS
+XP33 mn0C nf1iT nf1iC L3 nsub psub PASS
+XP34 mn0C nf1qT nf1qC L3 nsub psub PASS
+XP35 mn1C nf0iT nf0iC L3 nsub psub PASS
+XP36 mn1C nf0qT nf0qC L3 nsub psub PASS
+XP37 mn2C f2iT f2iC mn1C nsub psub PASS
+XP38 mn2C f2qT f2qC mn1C nsub psub PASS
+XP39 mn2C nf2iT nf2iC mn0C nsub psub PASS
+XP40 mn2C nf2qT nf2qC mn0C nsub psub PASS
+XP41 nyoC f3iT f3iC mn2C nsub psub PASS
+XP42 nyoC f3qT f3qC mn2C nsub psub PASS
+XP43 nyoC nf3iT nf3iC L3 nsub psub PASS
+XP44 nyoC nf3qT nf3qC L3 nsub psub PASS
+.ENDS W_GNEWN39
+
+.SUBCKT W_GNEWN40 f0iT f0iC nf0iT nf0iC f1iT f1iC nf1iT nf1iC f2iT f2iC nf2iT nf2iC f3iT f3iC nf3iT nf3iC yoT yoC nyoT nyoC f0qT f0qC nf0qT nf0qC f1qT f1qC nf1qT nf1qC f2qT f2qC nf2qT nf2qC f3qT f3qC nf3qT nf3qC mf0T mf1T mf2T mf0C mf1C mf2C mn0T mn1T mn2T mn0C mn1C mn2C L0 L1 L2 L3 nsub psub
+XP1 mf0T nf0iT nf0iC L1 nsub psub PASS
+XP2 mf0T nf0qT nf0qC L1 nsub psub PASS
+XP3 mf1T nf1iT nf1iC L1 nsub psub PASS
+XP4 mf1T nf1qT nf1qC L1 nsub psub PASS
+XP5 mf2T f3iT f3iC mf1T nsub psub PASS
+XP6 mf2T f3qT f3qC mf1T nsub psub PASS
+XP7 mf2T nf3iT nf3iC mf0T nsub psub PASS
+XP8 mf2T nf3qT nf3qC mf0T nsub psub PASS
+XP9 yoT nf2iT nf2iC mf2T nsub psub PASS
+XP10 yoT nf2qT nf2qC mf2T nsub psub PASS
+XP11 mf0C nf0iT nf0iC L3 nsub psub PASS
+XP12 mf0C nf0qT nf0qC L3 nsub psub PASS
+XP13 mf1C nf1iT nf1iC L3 nsub psub PASS
+XP14 mf1C nf1qT nf1qC L3 nsub psub PASS
+XP15 mf2C f3iT f3iC mf1C nsub psub PASS
+XP16 mf2C f3qT f3qC mf1C nsub psub PASS
+XP17 mf2C nf3iT nf3iC mf0C nsub psub PASS
+XP18 mf2C nf3qT nf3qC mf0C nsub psub PASS
+XP19 yoC nf2iT nf2iC mf2C nsub psub PASS
+XP20 yoC nf2qT nf2qC mf2C nsub psub PASS
+XP21 mn0T f0iT f0iC L1 nsub psub PASS
+XP22 mn0T f0qT f0qC L1 nsub psub PASS
+XP23 mn1T f1iT f1iC L1 nsub psub PASS
+XP24 mn1T f1qT f1qC L1 nsub psub PASS
+XP25 mn2T f3iT f3iC mn1T nsub psub PASS
+XP26 mn2T f3qT f3qC mn1T nsub psub PASS
+XP27 mn2T nf3iT nf3iC mn0T nsub psub PASS
+XP28 mn2T nf3qT nf3qC mn0T nsub psub PASS
+XP29 nyoT f2iT f2iC L1 nsub psub PASS
+XP30 nyoT f2qT f2qC L1 nsub psub PASS
+XP31 nyoT nf2iT nf2iC mn2T nsub psub PASS
+XP32 nyoT nf2qT nf2qC mn2T nsub psub PASS
+XP33 mn0C f0iT f0iC L3 nsub psub PASS
+XP34 mn0C f0qT f0qC L3 nsub psub PASS
+XP35 mn1C f1iT f1iC L3 nsub psub PASS
+XP36 mn1C f1qT f1qC L3 nsub psub PASS
+XP37 mn2C f3iT f3iC mn1C nsub psub PASS
+XP38 mn2C f3qT f3qC mn1C nsub psub PASS
+XP39 mn2C nf3iT nf3iC mn0C nsub psub PASS
+XP40 mn2C nf3qT nf3qC mn0C nsub psub PASS
+XP41 nyoC f2iT f2iC L3 nsub psub PASS
+XP42 nyoC f2qT f2qC L3 nsub psub PASS
+XP43 nyoC nf2iT nf2iC mn2C nsub psub PASS
+XP44 nyoC nf2qT nf2qC mn2C nsub psub PASS
+.ENDS W_GNEWN40
+
+.SUBCKT W_GNEWN43 f0iT f0iC nf0iT nf0iC f1iT f1iC nf1iT nf1iC f2iT f2iC nf2iT nf2iC yoT yoC nyoT nyoC f0qT f0qC nf0qT nf0qC f1qT f1qC nf1qT nf1qC f2qT f2qC nf2qT nf2qC mf0T mf1T mf0C mf1C mn0T mn1T mn0C mn1C L0 L1 L2 L3 nsub psub
+XP1 mf0T nf1iT nf1iC L1 nsub psub PASS
+XP2 mf0T nf1qT nf1qC L1 nsub psub PASS
+XP3 mf1T f0iT f0iC L1 nsub psub PASS
+XP4 mf1T f0qT f0qC L1 nsub psub PASS
+XP5 mf1T nf0iT nf0iC mf0T nsub psub PASS
+XP6 mf1T nf0qT nf0qC mf0T nsub psub PASS
+XP7 yoT nf2iT nf2iC mf1T nsub psub PASS
+XP8 yoT nf2qT nf2qC mf1T nsub psub PASS
+XP9 mf0C nf1iT nf1iC L3 nsub psub PASS
+XP10 mf0C nf1qT nf1qC L3 nsub psub PASS
+XP11 mf1C f0iT f0iC L3 nsub psub PASS
+XP12 mf1C f0qT f0qC L3 nsub psub PASS
+XP13 mf1C nf0iT nf0iC mf0C nsub psub PASS
+XP14 mf1C nf0qT nf0qC mf0C nsub psub PASS
+XP15 yoC nf2iT nf2iC mf1C nsub psub PASS
+XP16 yoC nf2qT nf2qC mf1C nsub psub PASS
+XP17 mn0T f1iT f1iC L1 nsub psub PASS
+XP18 mn0T f1qT f1qC L1 nsub psub PASS
+XP19 mn1T nf0iT nf0iC mn0T nsub psub PASS
+XP20 mn1T nf0qT nf0qC mn0T nsub psub PASS
+XP21 nyoT f2iT f2iC L1 nsub psub PASS
+XP22 nyoT f2qT f2qC L1 nsub psub PASS
+XP23 nyoT nf2iT nf2iC mn1T nsub psub PASS
+XP24 nyoT nf2qT nf2qC mn1T nsub psub PASS
+XP25 mn0C f1iT f1iC L3 nsub psub PASS
+XP26 mn0C f1qT f1qC L3 nsub psub PASS
+XP27 mn1C nf0iT nf0iC mn0C nsub psub PASS
+XP28 mn1C nf0qT nf0qC mn0C nsub psub PASS
+XP29 nyoC f2iT f2iC L3 nsub psub PASS
+XP30 nyoC f2qT f2qC L3 nsub psub PASS
+XP31 nyoC nf2iT nf2iC mn1C nsub psub PASS
+XP32 nyoC nf2qT nf2qC mn1C nsub psub PASS
+.ENDS W_GNEWN43
+
+.SUBCKT W_GX f0iT f0iC nf0iT nf0iC f1iT f1iC nf1iT nf1iC f2iT f2iC nf2iT nf2iC f3iT f3iC nf3iT nf3iC yoT yoC nyoT nyoC f0qT f0qC nf0qT nf0qC f1qT f1qC nf1qT nf1qC f2qT f2qC nf2qT nf2qC f3qT f3qC nf3qT nf3qC mf0T mf1T mf2T mf0C mf1C mf2C mn0T mn1T mn2T mn0C mn1C mn2C L0 L1 L2 L3 nsub psub
+XP1 mf0T f3iT f3iC L1 nsub psub PASS
+XP2 mf0T f3qT f3qC L1 nsub psub PASS
+XP3 mf1T f2iT f2iC L1 nsub psub PASS
+XP4 mf1T f2qT f2qC L1 nsub psub PASS
+XP5 mf1T nf2iT nf2iC mf0T nsub psub PASS
+XP6 mf1T nf2qT nf2qC mf0T nsub psub PASS
+XP7 mf2T f1iT f1iC L1 nsub psub PASS
+XP8 mf2T f1qT f1qC L1 nsub psub PASS
+XP9 mf2T nf1iT nf1iC mf1T nsub psub PASS
+XP10 mf2T nf1qT nf1qC mf1T nsub psub PASS
+XP11 yoT f0iT f0iC L1 nsub psub PASS
+XP12 yoT f0qT f0qC L1 nsub psub PASS
+XP13 yoT nf0iT nf0iC mf2T nsub psub PASS
+XP14 yoT nf0qT nf0qC mf2T nsub psub PASS
+XP15 mf0C f3iT f3iC L3 nsub psub PASS
+XP16 mf0C f3qT f3qC L3 nsub psub PASS
+XP17 mf1C f2iT f2iC L3 nsub psub PASS
+XP18 mf1C f2qT f2qC L3 nsub psub PASS
+XP19 mf1C nf2iT nf2iC mf0C nsub psub PASS
+XP20 mf1C nf2qT nf2qC mf0C nsub psub PASS
+XP21 mf2C f1iT f1iC L3 nsub psub PASS
+XP22 mf2C f1qT f1qC L3 nsub psub PASS
+XP23 mf2C nf1iT nf1iC mf1C nsub psub PASS
+XP24 mf2C nf1qT nf1qC mf1C nsub psub PASS
+XP25 yoC f0iT f0iC L3 nsub psub PASS
+XP26 yoC f0qT f0qC L3 nsub psub PASS
+XP27 yoC nf0iT nf0iC mf2C nsub psub PASS
+XP28 yoC nf0qT nf0qC mf2C nsub psub PASS
+XP29 mn0T nf3iT nf3iC L1 nsub psub PASS
+XP30 mn0T nf3qT nf3qC L1 nsub psub PASS
+XP31 mn1T nf2iT nf2iC mn0T nsub psub PASS
+XP32 mn1T nf2qT nf2qC mn0T nsub psub PASS
+XP33 mn2T nf1iT nf1iC mn1T nsub psub PASS
+XP34 mn2T nf1qT nf1qC mn1T nsub psub PASS
+XP35 nyoT nf0iT nf0iC mn2T nsub psub PASS
+XP36 nyoT nf0qT nf0qC mn2T nsub psub PASS
+XP37 mn0C nf3iT nf3iC L3 nsub psub PASS
+XP38 mn0C nf3qT nf3qC L3 nsub psub PASS
+XP39 mn1C nf2iT nf2iC mn0C nsub psub PASS
+XP40 mn1C nf2qT nf2qC mn0C nsub psub PASS
+XP41 mn2C nf1iT nf1iC mn1C nsub psub PASS
+XP42 mn2C nf1qT nf1qC mn1C nsub psub PASS
+XP43 nyoC nf0iT nf0iC mn2C nsub psub PASS
+XP44 nyoC nf0qT nf0qC mn2C nsub psub PASS
+.ENDS W_GX
+
+.SUBCKT W_GY f0iT f0iC nf0iT nf0iC f1iT f1iC nf1iT nf1iC f2iT f2iC nf2iT nf2iC f3iT f3iC nf3iT nf3iC f4iT f4iC nf4iT nf4iC yoT yoC nyoT nyoC f0qT f0qC nf0qT nf0qC f1qT f1qC nf1qT nf1qC f2qT f2qC nf2qT nf2qC f3qT f3qC nf3qT nf3qC f4qT f4qC nf4qT nf4qC mf0T mf1T mf2T mf3T mf0C mf1C mf2C mf3C mn0T mn1T mn2T mn3T mn0C mn1C mn2C mn3C L0 L1 L2 L3 nsub psub
+XP1 mf0T f1iT f1iC L1 nsub psub PASS
+XP2 mf0T f1qT f1qC L1 nsub psub PASS
+XP3 mf1T f0iT f0iC L1 nsub psub PASS
+XP4 mf1T f0qT f0qC L1 nsub psub PASS
+XP5 mf1T nf0iT nf0iC mf0T nsub psub PASS
+XP6 mf1T nf0qT nf0qC mf0T nsub psub PASS
+XP7 mf2T nf3iT nf3iC mf1T nsub psub PASS
+XP8 mf2T nf3qT nf3qC mf1T nsub psub PASS
+XP9 mf3T f2iT f2iC L1 nsub psub PASS
+XP10 mf3T f2qT f2qC L1 nsub psub PASS
+XP11 mf3T nf2iT nf2iC mf2T nsub psub PASS
+XP12 mf3T nf2qT nf2qC mf2T nsub psub PASS
+XP13 yoT nf4iT nf4iC mf3T nsub psub PASS
+XP14 yoT nf4qT nf4qC mf3T nsub psub PASS
+XP15 mf0C f1iT f1iC L3 nsub psub PASS
+XP16 mf0C f1qT f1qC L3 nsub psub PASS
+XP17 mf1C f0iT f0iC L3 nsub psub PASS
+XP18 mf1C f0qT f0qC L3 nsub psub PASS
+XP19 mf1C nf0iT nf0iC mf0C nsub psub PASS
+XP20 mf1C nf0qT nf0qC mf0C nsub psub PASS
+XP21 mf2C nf3iT nf3iC mf1C nsub psub PASS
+XP22 mf2C nf3qT nf3qC mf1C nsub psub PASS
+XP23 mf3C f2iT f2iC L3 nsub psub PASS
+XP24 mf3C f2qT f2qC L3 nsub psub PASS
+XP25 mf3C nf2iT nf2iC mf2C nsub psub PASS
+XP26 mf3C nf2qT nf2qC mf2C nsub psub PASS
+XP27 yoC nf4iT nf4iC mf3C nsub psub PASS
+XP28 yoC nf4qT nf4qC mf3C nsub psub PASS
+XP29 mn0T nf1iT nf1iC L1 nsub psub PASS
+XP30 mn0T nf1qT nf1qC L1 nsub psub PASS
+XP31 mn1T nf0iT nf0iC mn0T nsub psub PASS
+XP32 mn1T nf0qT nf0qC mn0T nsub psub PASS
+XP33 mn2T f3iT f3iC L1 nsub psub PASS
+XP34 mn2T f3qT f3qC L1 nsub psub PASS
+XP35 mn2T nf3iT nf3iC mn1T nsub psub PASS
+XP36 mn2T nf3qT nf3qC mn1T nsub psub PASS
+XP37 mn3T nf2iT nf2iC mn2T nsub psub PASS
+XP38 mn3T nf2qT nf2qC mn2T nsub psub PASS
+XP39 nyoT f4iT f4iC L1 nsub psub PASS
+XP40 nyoT f4qT f4qC L1 nsub psub PASS
+XP41 nyoT nf4iT nf4iC mn3T nsub psub PASS
+XP42 nyoT nf4qT nf4qC mn3T nsub psub PASS
+XP43 mn0C nf1iT nf1iC L3 nsub psub PASS
+XP44 mn0C nf1qT nf1qC L3 nsub psub PASS
+XP45 mn1C nf0iT nf0iC mn0C nsub psub PASS
+XP46 mn1C nf0qT nf0qC mn0C nsub psub PASS
+XP47 mn2C f3iT f3iC L3 nsub psub PASS
+XP48 mn2C f3qT f3qC L3 nsub psub PASS
+XP49 mn2C nf3iT nf3iC mn1C nsub psub PASS
+XP50 mn2C nf3qT nf3qC mn1C nsub psub PASS
+XP51 mn3C nf2iT nf2iC mn2C nsub psub PASS
+XP52 mn3C nf2qT nf2qC mn2C nsub psub PASS
+XP53 nyoC f4iT f4iC L3 nsub psub PASS
+XP54 nyoC f4qT f4qC L3 nsub psub PASS
+XP55 nyoC nf4iT nf4iC mn3C nsub psub PASS
+XP56 nyoC nf4qT nf4qC mn3C nsub psub PASS
+.ENDS W_GY
+
+.SUBCKT TI74181 a0iT a0iC na0iT na0iC a1iT a1iC na1iT na1iC a2iT a2iC na2iT na2iC a3iT a3iC na3iT na3iC b0iT b0iC nb0iT nb0iC b1iT b1iC nb1iT nb1iC b2iT b2iC nb2iT nb2iC b3iT b3iC nb3iT nb3iC cnbiT cnbiC ncnbiT ncnbiC miT miC nmiT nmiC s0iT s0iC ns0iT ns0iC s1iT s1iC ns1iT ns1iC s2iT s2iC ns2iT ns2iC s3iT s3iC ns3iT ns3iC aeboT aeboC naeboT naeboC cn4boT cn4boC ncn4boT ncn4boC f0oT f0oC nf0oT nf0oC f1oT f1oC nf1oT nf1oC f2oT f2oC nf2oT nf2oC f3oT f3oC nf3oT nf3oC newn25oT newn25oC nnewn25oT nnewn25oC newn26oT newn26oC nnewn26oT nnewn26oC newn28oT newn28oC nnewn28oT nnewn28oC newn29oT newn29oC nnewn29oT nnewn29oC newn30oT newn30oC nnewn30oT nnewn30oC newn32oT newn32oC nnewn32oT nnewn32oC newn33oT newn33oC nnewn33oT nnewn33oC newn34oT newn34oC nnewn34oT nnewn34oC newn35oT newn35oC nnewn35oT nnewn35oC newn36oT newn36oC nnewn36oT nnewn36oC newn38oT newn38oC nnewn38oT nnewn38oC newn39oT newn39oC nnewn39oT nnewn39oC newn40oT newn40oC nnewn40oT nnewn40oC newn43oT newn43oC nnewn43oT nnewn43oC xoT xoC nxoT nxoC yoT yoC nyoT nyoC a0oT a0oC na0oT na0oC a1oT a1oC na1oT na1oC a2oT a2oC na2oT na2oC a3oT a3oC na3oT na3oC b0oT b0oC nb0oT nb0oC b1oT b1oC nb1oT nb1oC b2oT b2oC nb2oT nb2oC b3oT b3oC nb3oT nb3oC cnboT cnboC ncnboT ncnboC moT moC nmoT nmoC s0oT s0oC ns0oT ns0oC s1oT s1oC ns1oT ns1oC s2oT s2oC ns2oT ns2oC s3oT s3oC ns3oT ns3oC f0qT f0qC nf0qT nf0qC f1qT f1qC nf1qT nf1qC f3qT f3qC nf3qT nf3qC newn32qT newn32qC nnewn32qT nnewn32qC newn34qT newn34qC nnewn34qT nnewn34qC xqT xqC nxqT nxqC yqT yqC nyqT nyqC cnbqT cnbqC ncnbqT ncnbqC L0 L1 L2 L3 nsub psub
+X0_0 s0iT s0iC ns0iT ns0iC IS0_1T IS0_1C nIS0_1T nIS0_1C L0 L1 L2 L3 nsub psub L4_BUF
+X0_1 s1iT s1iC ns1iT ns1iC IS1_1T IS1_1C nIS1_1T nIS1_1C L0 L1 L2 L3 nsub psub L4_BUF
+X0_2 s2iT s2iC ns2iT ns2iC IS2_1T IS2_1C nIS2_1T nIS2_1C L0 L1 L2 L3 nsub psub L4_BUF
+X0_3 s3iT s3iC ns3iT ns3iC IS3_1T IS3_1C nIS3_1T nIS3_1C L0 L1 L2 L3 nsub psub L4_BUF
+X0_4 a0iT a0iC na0iT na0iC IA0_1T IA0_1C nIA0_1T nIA0_1C L0 L1 L2 L3 nsub psub L4_BUF
+X0_5 a1iT a1iC na1iT na1iC IA1_1T IA1_1C nIA1_1T nIA1_1C L0 L1 L2 L3 nsub psub L4_BUF
+X0_6 a2iT a2iC na2iT na2iC IA2_1T IA2_1C nIA2_1T nIA2_1C L0 L1 L2 L3 nsub psub L4_BUF
+X0_7 a3iT a3iC na3iT na3iC IA3_1T IA3_1C nIA3_1T nIA3_1C L0 L1 L2 L3 nsub psub L4_BUF
+X0_8 b0iT b0iC nb0iT nb0iC IB0_1T IB0_1C nIB0_1T nIB0_1C L0 L1 L2 L3 nsub psub L4_BUF
+X0_9 b1iT b1iC nb1iT nb1iC IB1_1T IB1_1C nIB1_1T nIB1_1C L0 L1 L2 L3 nsub psub L4_BUF
+X0_10 b2iT b2iC nb2iT nb2iC IB2_1T IB2_1C nIB2_1T nIB2_1C L0 L1 L2 L3 nsub psub L4_BUF
+X0_11 b3iT b3iC nb3iT nb3iC IB3_1T IB3_1C nIB3_1T nIB3_1C L0 L1 L2 L3 nsub psub L4_BUF
+X0_12 miT miC nmiT nmiC IM_1T IM_1C nIM_1T nIM_1C L0 L1 L2 L3 nsub psub L4_BUF
+X0_13 cnbiT cnbiC ncnbiT ncnbiC ICNB_1T ICNB_1C nICNB_1T nICNB_1C L0 L1 L2 L3 nsub psub L4_BUF
+XW0_14 s1iT s1iC ns1iT ns1iC s0iT s0iC ns0iT ns0iC a0iT a0iC na0iT na0iC b0iT b0iC nb0iT nb0iC GNEWN25_1T GNEWN25_1C nGNEWN25_1T nGNEWN25_1C IS1_2T IS1_2C nIS1_2T nIS1_2C IS0_2T IS0_2C nIS0_2T nIS0_2C IA0_2T IA0_2C nIA0_2T nIA0_2C IB0_2T IB0_2C nIB0_2T nIB0_2C GNEWN25F_mf0T GNEWN25F_mf1T GNEWN25F_mf2T GNEWN25F_mf0C GNEWN25F_mf1C GNEWN25F_mf2C GNEWN25F_mn0T GNEWN25F_mn1T GNEWN25F_mn2T GNEWN25F_mn0C GNEWN25F_mn1C GNEWN25F_mn2C L0 L1 L2 L3 nsub psub W_GNEWN25
+XW0_15 s3iT s3iC ns3iT ns3iC s2iT s2iC ns2iT ns2iC b0iT b0iC nb0iT nb0iC a0iT a0iC na0iT na0iC GNEWN26_1T GNEWN26_1C nGNEWN26_1T nGNEWN26_1C IS3_2T IS3_2C nIS3_2T nIS3_2C IS2_2T IS2_2C nIS2_2T nIS2_2C IB0_2T IB0_2C nIB0_2T nIB0_2C IA0_2T IA0_2C nIA0_2T nIA0_2C GNEWN26F_mf0T GNEWN26F_mf1T GNEWN26F_mf2T GNEWN26F_mf0C GNEWN26F_mf1C GNEWN26F_mf2C GNEWN26F_mn0T GNEWN26F_mn1T GNEWN26F_mn2T GNEWN26F_mn0C GNEWN26F_mn1C GNEWN26F_mn2C L0 L1 L2 L3 nsub psub W_GNEWN26
+XW0_16 s3iT s3iC ns3iT ns3iC s2iT s2iC ns2iT ns2iC b1iT b1iC nb1iT nb1iC a1iT a1iC na1iT na1iC GNEWN29_1T GNEWN29_1C nGNEWN29_1T nGNEWN29_1C IS3_2T IS3_2C nIS3_2T nIS3_2C IS2_2T IS2_2C nIS2_2T nIS2_2C IB1_2T IB1_2C nIB1_2T nIB1_2C IA1_2T IA1_2C nIA1_2T nIA1_2C GNEWN29F_mf0T GNEWN29F_mf1T GNEWN29F_mf2T GNEWN29F_mf0C GNEWN29F_mf1C GNEWN29F_mf2C GNEWN29F_mn0T GNEWN29F_mn1T GNEWN29F_mn2T GNEWN29F_mn0C GNEWN29F_mn1C GNEWN29F_mn2C L0 L1 L2 L3 nsub psub W_GNEWN29
+XW0_17 s1iT s1iC ns1iT ns1iC s0iT s0iC ns0iT ns0iC a1iT a1iC na1iT na1iC b1iT b1iC nb1iT nb1iC GNEWN30_1T GNEWN30_1C nGNEWN30_1T nGNEWN30_1C IS1_2T IS1_2C nIS1_2T nIS1_2C IS0_2T IS0_2C nIS0_2T nIS0_2C IA1_2T IA1_2C nIA1_2T nIA1_2C IB1_2T IB1_2C nIB1_2T nIB1_2C GNEWN30F_mf0T GNEWN30F_mf1T GNEWN30F_mf2T GNEWN30F_mf0C GNEWN30F_mf1C GNEWN30F_mf2C GNEWN30F_mn0T GNEWN30F_mn1T GNEWN30F_mn2T GNEWN30F_mn0C GNEWN30F_mn1C GNEWN30F_mn2C L0 L1 L2 L3 nsub psub W_GNEWN30
+XW0_18 s3iT s3iC ns3iT ns3iC s2iT s2iC ns2iT ns2iC b2iT b2iC nb2iT nb2iC a2iT a2iC na2iT na2iC GNEWN35_1T GNEWN35_1C nGNEWN35_1T nGNEWN35_1C IS3_2T IS3_2C nIS3_2T nIS3_2C IS2_2T IS2_2C nIS2_2T nIS2_2C IB2_2T IB2_2C nIB2_2T nIB2_2C IA2_2T IA2_2C nIA2_2T nIA2_2C GNEWN35F_mf0T GNEWN35F_mf1T GNEWN35F_mf2T GNEWN35F_mf0C GNEWN35F_mf1C GNEWN35F_mf2C GNEWN35F_mn0T GNEWN35F_mn1T GNEWN35F_mn2T GNEWN35F_mn0C GNEWN35F_mn1C GNEWN35F_mn2C L0 L1 L2 L3 nsub psub W_GNEWN35
+XW0_19 s1iT s1iC ns1iT ns1iC s0iT s0iC ns0iT ns0iC a2iT a2iC na2iT na2iC b2iT b2iC nb2iT nb2iC GNEWN36_1T GNEWN36_1C nGNEWN36_1T nGNEWN36_1C IS1_2T IS1_2C nIS1_2T nIS1_2C IS0_2T IS0_2C nIS0_2T nIS0_2C IA2_2T IA2_2C nIA2_2T nIA2_2C IB2_2T IB2_2C nIB2_2T nIB2_2C GNEWN36F_mf0T GNEWN36F_mf1T GNEWN36F_mf2T GNEWN36F_mf0C GNEWN36F_mf1C GNEWN36F_mf2C GNEWN36F_mn0T GNEWN36F_mn1T GNEWN36F_mn2T GNEWN36F_mn0C GNEWN36F_mn1C GNEWN36F_mn2C L0 L1 L2 L3 nsub psub W_GNEWN36
+XW0_20 s3iT s3iC ns3iT ns3iC s2iT s2iC ns2iT ns2iC b3iT b3iC nb3iT nb3iC a3iT a3iC na3iT na3iC GNEWN39_1T GNEWN39_1C nGNEWN39_1T nGNEWN39_1C IS3_2T IS3_2C nIS3_2T nIS3_2C IS2_2T IS2_2C nIS2_2T nIS2_2C IB3_2T IB3_2C nIB3_2T nIB3_2C IA3_2T IA3_2C nIA3_2T nIA3_2C GNEWN39F_mf0T GNEWN39F_mf1T GNEWN39F_mf2T GNEWN39F_mf0C GNEWN39F_mf1C GNEWN39F_mf2C GNEWN39F_mn0T GNEWN39F_mn1T GNEWN39F_mn2T GNEWN39F_mn0C GNEWN39F_mn1C GNEWN39F_mn2C L0 L1 L2 L3 nsub psub W_GNEWN39
+XW0_21 s1iT s1iC ns1iT ns1iC s0iT s0iC ns0iT ns0iC a3iT a3iC na3iT na3iC b3iT b3iC nb3iT nb3iC GNEWN40_1T GNEWN40_1C nGNEWN40_1T nGNEWN40_1C IS1_2T IS1_2C nIS1_2T nIS1_2C IS0_2T IS0_2C nIS0_2T nIS0_2C IA3_2T IA3_2C nIA3_2T nIA3_2C IB3_2T IB3_2C nIB3_2T nIB3_2C GNEWN40F_mf0T GNEWN40F_mf1T GNEWN40F_mf2T GNEWN40F_mf0C GNEWN40F_mf1C GNEWN40F_mf2C GNEWN40F_mn0T GNEWN40F_mn1T GNEWN40F_mn2T GNEWN40F_mn0C GNEWN40F_mn1C GNEWN40F_mn2C L0 L1 L2 L3 nsub psub W_GNEWN40
+X1_0 IS0_1T IS0_1C nIS0_1T nIS0_1C IS0_2T IS0_2C nIS0_2T nIS0_2C L1 L2 L3 L0 nsub psub L4_BUF
+X1_1 IS1_1T IS1_1C nIS1_1T nIS1_1C IS1_2T IS1_2C nIS1_2T nIS1_2C L1 L2 L3 L0 nsub psub L4_BUF
+X1_2 IS2_1T IS2_1C nIS2_1T nIS2_1C IS2_2T IS2_2C nIS2_2T nIS2_2C L1 L2 L3 L0 nsub psub L4_BUF
+X1_3 IS3_1T IS3_1C nIS3_1T nIS3_1C IS3_2T IS3_2C nIS3_2T nIS3_2C L1 L2 L3 L0 nsub psub L4_BUF
+X1_4 IA0_1T IA0_1C nIA0_1T nIA0_1C IA0_2T IA0_2C nIA0_2T nIA0_2C L1 L2 L3 L0 nsub psub L4_BUF
+X1_5 IA1_1T IA1_1C nIA1_1T nIA1_1C IA1_2T IA1_2C nIA1_2T nIA1_2C L1 L2 L3 L0 nsub psub L4_BUF
+X1_6 IA2_1T IA2_1C nIA2_1T nIA2_1C IA2_2T IA2_2C nIA2_2T nIA2_2C L1 L2 L3 L0 nsub psub L4_BUF
+X1_7 IA3_1T IA3_1C nIA3_1T nIA3_1C IA3_2T IA3_2C nIA3_2T nIA3_2C L1 L2 L3 L0 nsub psub L4_BUF
+X1_8 IB0_1T IB0_1C nIB0_1T nIB0_1C IB0_2T IB0_2C nIB0_2T nIB0_2C L1 L2 L3 L0 nsub psub L4_BUF
+X1_9 IB1_1T IB1_1C nIB1_1T nIB1_1C IB1_2T IB1_2C nIB1_2T nIB1_2C L1 L2 L3 L0 nsub psub L4_BUF
+X1_10 IB2_1T IB2_1C nIB2_1T nIB2_1C IB2_2T IB2_2C nIB2_2T nIB2_2C L1 L2 L3 L0 nsub psub L4_BUF
+X1_11 IB3_1T IB3_1C nIB3_1T nIB3_1C IB3_2T IB3_2C nIB3_2T nIB3_2C L1 L2 L3 L0 nsub psub L4_BUF
+X1_12 IM_1T IM_1C nIM_1T nIM_1C IM_2T IM_2C nIM_2T nIM_2C L1 L2 L3 L0 nsub psub L4_BUF
+X1_13 ICNB_1T ICNB_1C nICNB_1T nICNB_1C ICNB_2T ICNB_2C nICNB_2T nICNB_2C L1 L2 L3 L0 nsub psub L4_BUF
+X1_14 GNEWN25_1T GNEWN25_1C nGNEWN25_1T nGNEWN25_1C GNEWN25_2T GNEWN25_2C nGNEWN25_2T nGNEWN25_2C L1 L2 L3 L0 nsub psub L4_BUF
+X1_15 GNEWN26_1T GNEWN26_1C nGNEWN26_1T nGNEWN26_1C GNEWN26_2T GNEWN26_2C nGNEWN26_2T nGNEWN26_2C L1 L2 L3 L0 nsub psub L4_BUF
+X1_16 GNEWN29_1T GNEWN29_1C nGNEWN29_1T nGNEWN29_1C GNEWN29_2T GNEWN29_2C nGNEWN29_2T nGNEWN29_2C L1 L2 L3 L0 nsub psub L4_BUF
+X1_17 GNEWN30_1T GNEWN30_1C nGNEWN30_1T nGNEWN30_1C GNEWN30_2T GNEWN30_2C nGNEWN30_2T nGNEWN30_2C L1 L2 L3 L0 nsub psub L4_BUF
+X1_18 GNEWN35_1T GNEWN35_1C nGNEWN35_1T nGNEWN35_1C GNEWN35_2T GNEWN35_2C nGNEWN35_2T nGNEWN35_2C L1 L2 L3 L0 nsub psub L4_BUF
+X1_19 GNEWN36_1T GNEWN36_1C nGNEWN36_1T nGNEWN36_1C GNEWN36_2T GNEWN36_2C nGNEWN36_2T nGNEWN36_2C L1 L2 L3 L0 nsub psub L4_BUF
+X1_20 GNEWN39_1T GNEWN39_1C nGNEWN39_1T nGNEWN39_1C GNEWN39_2T GNEWN39_2C nGNEWN39_2T nGNEWN39_2C L1 L2 L3 L0 nsub psub L4_BUF
+X1_21 GNEWN40_1T GNEWN40_1C nGNEWN40_1T nGNEWN40_1C GNEWN40_2T GNEWN40_2C nGNEWN40_2T nGNEWN40_2C L1 L2 L3 L0 nsub psub L4_BUF
+XW1_22 GNEWN25_1T GNEWN25_1C nGNEWN25_1T nGNEWN25_1C IM_1T IM_1C nIM_1T nIM_1C ICNB_1T ICNB_1C nICNB_1T nICNB_1C GNEWN26_1T GNEWN26_1C nGNEWN26_1T nGNEWN26_1C GF0_2T GF0_2C nGF0_2T nGF0_2C GNEWN25_3T GNEWN25_3C nGNEWN25_3T nGNEWN25_3C IM_3T IM_3C nIM_3T nIM_3C ICNB_3T ICNB_3C nICNB_3T nICNB_3C GNEWN26_3T GNEWN26_3C nGNEWN26_3T nGNEWN26_3C GF0F_mf0T GF0F_mf1T GF0F_mf2T GF0F_mf3T GF0F_mf4T GF0F_mf0C GF0F_mf1C GF0F_mf2C GF0F_mf3C GF0F_mf4C GF0F_mn0T GF0F_mn1T GF0F_mn2T GF0F_mn3T GF0F_mn4T GF0F_mn0C GF0F_mn1C GF0F_mn2C GF0F_mn3C GF0F_mn4C L1 L2 L3 L0 nsub psub W_GF0
+XW1_23 GNEWN26_1T GNEWN26_1C nGNEWN26_1T nGNEWN26_1C ICNB_1T ICNB_1C nICNB_1T nICNB_1C GNEWN25_1T GNEWN25_1C nGNEWN25_1T nGNEWN25_1C IM_1T IM_1C nIM_1T nIM_1C GNEWN28_2T GNEWN28_2C nGNEWN28_2T nGNEWN28_2C GNEWN26_3T GNEWN26_3C nGNEWN26_3T nGNEWN26_3C ICNB_3T ICNB_3C nICNB_3T nICNB_3C GNEWN25_3T GNEWN25_3C nGNEWN25_3T nGNEWN25_3C IM_3T IM_3C nIM_3T nIM_3C GNEWN28F_mf0T GNEWN28F_mf1T GNEWN28F_mf2T GNEWN28F_mf0C GNEWN28F_mf1C GNEWN28F_mf2C GNEWN28F_mn0T GNEWN28F_mn1T GNEWN28F_mn2T GNEWN28F_mn0C GNEWN28F_mn1C GNEWN28F_mn2C L1 L2 L3 L0 nsub psub W_GNEWN28
+XW1_24 ICNB_1T ICNB_1C nICNB_1T nICNB_1C GNEWN26_1T GNEWN26_1C nGNEWN26_1T nGNEWN26_1C GNEWN29_1T GNEWN29_1C nGNEWN29_1T nGNEWN29_1C GNEWN25_1T GNEWN25_1C nGNEWN25_1T nGNEWN25_1C GNEWN30_1T GNEWN30_1C nGNEWN30_1T nGNEWN30_1C GNEWN33_2T GNEWN33_2C nGNEWN33_2T nGNEWN33_2C ICNB_3T ICNB_3C nICNB_3T nICNB_3C GNEWN26_3T GNEWN26_3C nGNEWN26_3T nGNEWN26_3C GNEWN29_3T GNEWN29_3C nGNEWN29_3T nGNEWN29_3C GNEWN25_3T GNEWN25_3C nGNEWN25_3T nGNEWN25_3C GNEWN30_3T GNEWN30_3C nGNEWN30_3T nGNEWN30_3C GNEWN33F_mf0T GNEWN33F_mf1T GNEWN33F_mf2T GNEWN33F_mf3T GNEWN33F_mf0C GNEWN33F_mf1C GNEWN33F_mf2C GNEWN33F_mf3C GNEWN33F_mn0T GNEWN33F_mn1T GNEWN33F_mn2T GNEWN33F_mn3T GNEWN33F_mn0C GNEWN33F_mn1C GNEWN33F_mn2C GNEWN33F_mn3C L1 L2 L3 L0 nsub psub W_GNEWN33
+XW1_25 GNEWN35_1T GNEWN35_1C nGNEWN35_1T nGNEWN35_1C GNEWN36_1T GNEWN36_1C nGNEWN36_1T nGNEWN36_1C GNEWN34_2T GNEWN34_2C nGNEWN34_2T nGNEWN34_2C GNEWN35_3T GNEWN35_3C nGNEWN35_3T nGNEWN35_3C GNEWN36_3T GNEWN36_3C nGNEWN36_3T nGNEWN36_3C GNEWN34F_mf0T GNEWN34F_mf0C GNEWN34F_mn0T GNEWN34F_mn0C L1 L2 L3 L0 nsub psub W_GNEWN34
+XW1_26 GNEWN39_1T GNEWN39_1C nGNEWN39_1T nGNEWN39_1C GNEWN40_1T GNEWN40_1C nGNEWN40_1T nGNEWN40_1C GNEWN38_2T GNEWN38_2C nGNEWN38_2T nGNEWN38_2C GNEWN39_3T GNEWN39_3C nGNEWN39_3T nGNEWN39_3C GNEWN40_3T GNEWN40_3C nGNEWN40_3T nGNEWN40_3C GNEWN38F_mf0T GNEWN38F_mf0C GNEWN38F_mn0T GNEWN38F_mn0C L1 L2 L3 L0 nsub psub W_GNEWN38
+XW1_27 GNEWN26_1T GNEWN26_1C nGNEWN26_1T nGNEWN26_1C GNEWN29_1T GNEWN29_1C nGNEWN29_1T nGNEWN29_1C GNEWN35_1T GNEWN35_1C nGNEWN35_1T nGNEWN35_1C GNEWN39_1T GNEWN39_1C nGNEWN39_1T nGNEWN39_1C GX_2T GX_2C nGX_2T nGX_2C GNEWN26_3T GNEWN26_3C nGNEWN26_3T nGNEWN26_3C GNEWN29_3T GNEWN29_3C nGNEWN29_3T nGNEWN29_3C GNEWN35_3T GNEWN35_3C nGNEWN35_3T nGNEWN35_3C GNEWN39_3T GNEWN39_3C nGNEWN39_3T nGNEWN39_3C GXF_mf0T GXF_mf1T GXF_mf2T GXF_mf0C GXF_mf1C GXF_mf2C GXF_mn0T GXF_mn1T GXF_mn2T GXF_mn0C GXF_mn1C GXF_mn2C L1 L2 L3 L0 nsub psub W_GX
+XW1_28 GNEWN29_1T GNEWN29_1C nGNEWN29_1T nGNEWN29_1C GNEWN25_1T GNEWN25_1C nGNEWN25_1T nGNEWN25_1C GNEWN30_1T GNEWN30_1C nGNEWN30_1T nGNEWN30_1C GNEWN43_2T GNEWN43_2C nGNEWN43_2T nGNEWN43_2C GNEWN29_3T GNEWN29_3C nGNEWN29_3T nGNEWN29_3C GNEWN25_3T GNEWN25_3C nGNEWN25_3T nGNEWN25_3C GNEWN30_3T GNEWN30_3C nGNEWN30_3T nGNEWN30_3C GNEWN43F_mf0T GNEWN43F_mf1T GNEWN43F_mf0C GNEWN43F_mf1C GNEWN43F_mn0T GNEWN43F_mn1T GNEWN43F_mn0C GNEWN43F_mn1C L1 L2 L3 L0 nsub psub W_GNEWN43
+X2_0 IS0_2T IS0_2C nIS0_2T nIS0_2C IS0_3T IS0_3C nIS0_3T nIS0_3C L2 L3 L0 L1 nsub psub L4_BUF
+X2_1 IS1_2T IS1_2C nIS1_2T nIS1_2C IS1_3T IS1_3C nIS1_3T nIS1_3C L2 L3 L0 L1 nsub psub L4_BUF
+X2_2 IS2_2T IS2_2C nIS2_2T nIS2_2C IS2_3T IS2_3C nIS2_3T nIS2_3C L2 L3 L0 L1 nsub psub L4_BUF
+X2_3 IS3_2T IS3_2C nIS3_2T nIS3_2C IS3_3T IS3_3C nIS3_3T nIS3_3C L2 L3 L0 L1 nsub psub L4_BUF
+X2_4 IA0_2T IA0_2C nIA0_2T nIA0_2C IA0_3T IA0_3C nIA0_3T nIA0_3C L2 L3 L0 L1 nsub psub L4_BUF
+X2_5 IA1_2T IA1_2C nIA1_2T nIA1_2C IA1_3T IA1_3C nIA1_3T nIA1_3C L2 L3 L0 L1 nsub psub L4_BUF
+X2_6 IA2_2T IA2_2C nIA2_2T nIA2_2C IA2_3T IA2_3C nIA2_3T nIA2_3C L2 L3 L0 L1 nsub psub L4_BUF
+X2_7 IA3_2T IA3_2C nIA3_2T nIA3_2C IA3_3T IA3_3C nIA3_3T nIA3_3C L2 L3 L0 L1 nsub psub L4_BUF
+X2_8 IB0_2T IB0_2C nIB0_2T nIB0_2C IB0_3T IB0_3C nIB0_3T nIB0_3C L2 L3 L0 L1 nsub psub L4_BUF
+X2_9 IB1_2T IB1_2C nIB1_2T nIB1_2C IB1_3T IB1_3C nIB1_3T nIB1_3C L2 L3 L0 L1 nsub psub L4_BUF
+X2_10 IB2_2T IB2_2C nIB2_2T nIB2_2C IB2_3T IB2_3C nIB2_3T nIB2_3C L2 L3 L0 L1 nsub psub L4_BUF
+X2_11 IB3_2T IB3_2C nIB3_2T nIB3_2C IB3_3T IB3_3C nIB3_3T nIB3_3C L2 L3 L0 L1 nsub psub L4_BUF
+X2_12 IM_2T IM_2C nIM_2T nIM_2C IM_3T IM_3C nIM_3T nIM_3C L2 L3 L0 L1 nsub psub L4_BUF
+X2_13 ICNB_2T ICNB_2C nICNB_2T nICNB_2C ICNB_3T ICNB_3C nICNB_3T nICNB_3C L2 L3 L0 L1 nsub psub L4_BUF
+X2_14 GNEWN25_2T GNEWN25_2C nGNEWN25_2T nGNEWN25_2C GNEWN25_3T GNEWN25_3C nGNEWN25_3T nGNEWN25_3C L2 L3 L0 L1 nsub psub L4_BUF
+X2_15 GNEWN26_2T GNEWN26_2C nGNEWN26_2T nGNEWN26_2C GNEWN26_3T GNEWN26_3C nGNEWN26_3T nGNEWN26_3C L2 L3 L0 L1 nsub psub L4_BUF
+X2_16 GNEWN29_2T GNEWN29_2C nGNEWN29_2T nGNEWN29_2C GNEWN29_3T GNEWN29_3C nGNEWN29_3T nGNEWN29_3C L2 L3 L0 L1 nsub psub L4_BUF
+X2_17 GNEWN30_2T GNEWN30_2C nGNEWN30_2T nGNEWN30_2C GNEWN30_3T GNEWN30_3C nGNEWN30_3T nGNEWN30_3C L2 L3 L0 L1 nsub psub L4_BUF
+X2_18 GNEWN35_2T GNEWN35_2C nGNEWN35_2T nGNEWN35_2C GNEWN35_3T GNEWN35_3C nGNEWN35_3T nGNEWN35_3C L2 L3 L0 L1 nsub psub L4_BUF
+X2_19 GNEWN36_2T GNEWN36_2C nGNEWN36_2T nGNEWN36_2C GNEWN36_3T GNEWN36_3C nGNEWN36_3T nGNEWN36_3C L2 L3 L0 L1 nsub psub L4_BUF
+X2_20 GNEWN39_2T GNEWN39_2C nGNEWN39_2T nGNEWN39_2C GNEWN39_3T GNEWN39_3C nGNEWN39_3T nGNEWN39_3C L2 L3 L0 L1 nsub psub L4_BUF
+X2_21 GNEWN40_2T GNEWN40_2C nGNEWN40_2T nGNEWN40_2C GNEWN40_3T GNEWN40_3C nGNEWN40_3T nGNEWN40_3C L2 L3 L0 L1 nsub psub L4_BUF
+X2_22 GF0_2T GF0_2C nGF0_2T nGF0_2C GF0_3T GF0_3C nGF0_3T nGF0_3C L2 L3 L0 L1 nsub psub L4_BUF
+X2_23 GX_2T GX_2C nGX_2T nGX_2C GX_3T GX_3C nGX_3T nGX_3C L2 L3 L0 L1 nsub psub L4_BUF
+X2_24 GNEWN28_2T GNEWN28_2C nGNEWN28_2T nGNEWN28_2C GNEWN28_3T GNEWN28_3C nGNEWN28_3T nGNEWN28_3C L2 L3 L0 L1 nsub psub L4_BUF
+X2_25 GNEWN33_2T GNEWN33_2C nGNEWN33_2T nGNEWN33_2C GNEWN33_3T GNEWN33_3C nGNEWN33_3T nGNEWN33_3C L2 L3 L0 L1 nsub psub L4_BUF
+X2_26 GNEWN34_2T GNEWN34_2C nGNEWN34_2T nGNEWN34_2C GNEWN34_3T GNEWN34_3C nGNEWN34_3T nGNEWN34_3C L2 L3 L0 L1 nsub psub L4_BUF
+X2_27 GNEWN38_2T GNEWN38_2C nGNEWN38_2T nGNEWN38_2C GNEWN38_3T GNEWN38_3C nGNEWN38_3T nGNEWN38_3C L2 L3 L0 L1 nsub psub L4_BUF
+X2_28 GNEWN43_2T GNEWN43_2C nGNEWN43_2T nGNEWN43_2C GNEWN43_3T GNEWN43_3C nGNEWN43_3T nGNEWN43_3C L2 L3 L0 L1 nsub psub L4_BUF
+XW2_29 GNEWN29_2T GNEWN29_2C nGNEWN29_2T nGNEWN29_2C GNEWN30_2T GNEWN30_2C nGNEWN30_2T nGNEWN30_2C GNEWN28_2T GNEWN28_2C nGNEWN28_2T nGNEWN28_2C GF1_3T GF1_3C nGF1_3T nGF1_3C newn29oT newn29oC nnewn29oT nnewn29oC newn30oT newn30oC nnewn30oT nnewn30oC newn28oT newn28oC nnewn28oT nnewn28oC GF1F_mf0T GF1F_mf1T GF1F_mf2T GF1F_mf0C GF1F_mf1C GF1F_mf2C GF1F_mn0T GF1F_mn1T GF1F_mn2T GF1F_mn0C GF1F_mn1C GF1F_mn2C L2 L3 L0 L1 nsub psub W_GF1
+XW2_30 GNEWN33_2T GNEWN33_2C nGNEWN33_2T nGNEWN33_2C IM_2T IM_2C nIM_2T nIM_2C GNEWN32_3T GNEWN32_3C nGNEWN32_3T nGNEWN32_3C newn33oT newn33oC nnewn33oT nnewn33oC moT moC nmoT nmoC GNEWN32F_mf0T GNEWN32F_mf0C GNEWN32F_mn0T GNEWN32F_mn0C L2 L3 L0 L1 nsub psub W_GNEWN32
+XW2_31 GNEWN33_2T GNEWN33_2C nGNEWN33_2T nGNEWN33_2C GNEWN35_2T GNEWN35_2C nGNEWN35_2T nGNEWN35_2C GNEWN36_2T GNEWN36_2C nGNEWN36_2T nGNEWN36_2C IM_2T IM_2C nIM_2T nIM_2C GNEWN38_2T GNEWN38_2C nGNEWN38_2T nGNEWN38_2C GF3_3T GF3_3C nGF3_3T nGF3_3C newn33oT newn33oC nnewn33oT nnewn33oC newn35oT newn35oC nnewn35oT nnewn35oC newn36oT newn36oC nnewn36oT nnewn36oC moT moC nmoT nmoC newn38oT newn38oC nnewn38oT nnewn38oC GF3F_mf0T GF3F_mf1T GF3F_mf2T GF3F_mf3T GF3F_mf4T GF3F_mf0C GF3F_mf1C GF3F_mf2C GF3F_mf3C GF3F_mf4C GF3F_mn0T GF3F_mn1T GF3F_mn2T GF3F_mn3T GF3F_mn4T GF3F_mn0C GF3F_mn1C GF3F_mn2C GF3F_mn3C GF3F_mn4C L2 L3 L0 L1 nsub psub W_GF3
+XW2_32 GNEWN35_2T GNEWN35_2C nGNEWN35_2T nGNEWN35_2C GNEWN43_2T GNEWN43_2C nGNEWN43_2T nGNEWN43_2C GNEWN39_2T GNEWN39_2C nGNEWN39_2T nGNEWN39_2C GNEWN36_2T GNEWN36_2C nGNEWN36_2T nGNEWN36_2C GNEWN40_2T GNEWN40_2C nGNEWN40_2T nGNEWN40_2C GY_3T GY_3C nGY_3T nGY_3C newn35oT newn35oC nnewn35oT nnewn35oC newn43oT newn43oC nnewn43oT nnewn43oC newn39oT newn39oC nnewn39oT nnewn39oC newn36oT newn36oC nnewn36oT nnewn36oC newn40oT newn40oC nnewn40oT nnewn40oC GYF_mf0T GYF_mf1T GYF_mf2T GYF_mf3T GYF_mf0C GYF_mf1C GYF_mf2C GYF_mf3C GYF_mn0T GYF_mn1T GYF_mn2T GYF_mn3T GYF_mn0C GYF_mn1C GYF_mn2C GYF_mn3C L2 L3 L0 L1 nsub psub W_GY
+X3_0 IS0_3T IS0_3C nIS0_3T nIS0_3C s0oT s0oC ns0oT ns0oC L3 L0 L1 L2 nsub psub L4_BUF
+X3_1 IS1_3T IS1_3C nIS1_3T nIS1_3C s1oT s1oC ns1oT ns1oC L3 L0 L1 L2 nsub psub L4_BUF
+X3_2 IS2_3T IS2_3C nIS2_3T nIS2_3C s2oT s2oC ns2oT ns2oC L3 L0 L1 L2 nsub psub L4_BUF
+X3_3 IS3_3T IS3_3C nIS3_3T nIS3_3C s3oT s3oC ns3oT ns3oC L3 L0 L1 L2 nsub psub L4_BUF
+X3_4 IA0_3T IA0_3C nIA0_3T nIA0_3C a0oT a0oC na0oT na0oC L3 L0 L1 L2 nsub psub L4_BUF
+X3_5 IA1_3T IA1_3C nIA1_3T nIA1_3C a1oT a1oC na1oT na1oC L3 L0 L1 L2 nsub psub L4_BUF
+X3_6 IA2_3T IA2_3C nIA2_3T nIA2_3C a2oT a2oC na2oT na2oC L3 L0 L1 L2 nsub psub L4_BUF
+X3_7 IA3_3T IA3_3C nIA3_3T nIA3_3C a3oT a3oC na3oT na3oC L3 L0 L1 L2 nsub psub L4_BUF
+X3_8 IB0_3T IB0_3C nIB0_3T nIB0_3C b0oT b0oC nb0oT nb0oC L3 L0 L1 L2 nsub psub L4_BUF
+X3_9 IB1_3T IB1_3C nIB1_3T nIB1_3C b1oT b1oC nb1oT nb1oC L3 L0 L1 L2 nsub psub L4_BUF
+X3_10 IB2_3T IB2_3C nIB2_3T nIB2_3C b2oT b2oC nb2oT nb2oC L3 L0 L1 L2 nsub psub L4_BUF
+X3_11 IB3_3T IB3_3C nIB3_3T nIB3_3C b3oT b3oC nb3oT nb3oC L3 L0 L1 L2 nsub psub L4_BUF
+X3_12 IM_3T IM_3C nIM_3T nIM_3C moT moC nmoT nmoC L3 L0 L1 L2 nsub psub L4_BUF
+X3_13 ICNB_3T ICNB_3C nICNB_3T nICNB_3C cnboT cnboC ncnboT ncnboC L3 L0 L1 L2 nsub psub L4_BUF
+X3_14 GNEWN25_3T GNEWN25_3C nGNEWN25_3T nGNEWN25_3C newn25oT newn25oC nnewn25oT nnewn25oC L3 L0 L1 L2 nsub psub L4_BUF
+X3_15 GNEWN26_3T GNEWN26_3C nGNEWN26_3T nGNEWN26_3C newn26oT newn26oC nnewn26oT nnewn26oC L3 L0 L1 L2 nsub psub L4_BUF
+X3_16 GNEWN29_3T GNEWN29_3C nGNEWN29_3T nGNEWN29_3C newn29oT newn29oC nnewn29oT nnewn29oC L3 L0 L1 L2 nsub psub L4_BUF
+X3_17 GNEWN30_3T GNEWN30_3C nGNEWN30_3T nGNEWN30_3C newn30oT newn30oC nnewn30oT nnewn30oC L3 L0 L1 L2 nsub psub L4_BUF
+X3_18 GNEWN35_3T GNEWN35_3C nGNEWN35_3T nGNEWN35_3C newn35oT newn35oC nnewn35oT nnewn35oC L3 L0 L1 L2 nsub psub L4_BUF
+X3_19 GNEWN36_3T GNEWN36_3C nGNEWN36_3T nGNEWN36_3C newn36oT newn36oC nnewn36oT nnewn36oC L3 L0 L1 L2 nsub psub L4_BUF
+X3_20 GNEWN39_3T GNEWN39_3C nGNEWN39_3T nGNEWN39_3C newn39oT newn39oC nnewn39oT nnewn39oC L3 L0 L1 L2 nsub psub L4_BUF
+X3_21 GNEWN40_3T GNEWN40_3C nGNEWN40_3T nGNEWN40_3C newn40oT newn40oC nnewn40oT nnewn40oC L3 L0 L1 L2 nsub psub L4_BUF
+X3_22 GF0_3T GF0_3C nGF0_3T nGF0_3C f0oT f0oC nf0oT nf0oC L3 L0 L1 L2 nsub psub L4_BUF
+X3_23 GX_3T GX_3C nGX_3T nGX_3C xoT xoC nxoT nxoC L3 L0 L1 L2 nsub psub L4_BUF
+X3_24 GNEWN28_3T GNEWN28_3C nGNEWN28_3T nGNEWN28_3C newn28oT newn28oC nnewn28oT nnewn28oC L3 L0 L1 L2 nsub psub L4_BUF
+X3_25 GNEWN33_3T GNEWN33_3C nGNEWN33_3T nGNEWN33_3C newn33oT newn33oC nnewn33oT nnewn33oC L3 L0 L1 L2 nsub psub L4_BUF
+X3_26 GNEWN34_3T GNEWN34_3C nGNEWN34_3T nGNEWN34_3C newn34oT newn34oC nnewn34oT nnewn34oC L3 L0 L1 L2 nsub psub L4_BUF
+X3_27 GNEWN38_3T GNEWN38_3C nGNEWN38_3T nGNEWN38_3C newn38oT newn38oC nnewn38oT nnewn38oC L3 L0 L1 L2 nsub psub L4_BUF
+X3_28 GNEWN43_3T GNEWN43_3C nGNEWN43_3T nGNEWN43_3C newn43oT newn43oC nnewn43oT nnewn43oC L3 L0 L1 L2 nsub psub L4_BUF
+X3_29 GF1_3T GF1_3C nGF1_3T nGF1_3C f1oT f1oC nf1oT nf1oC L3 L0 L1 L2 nsub psub L4_BUF
+X3_30 GF3_3T GF3_3C nGF3_3T nGF3_3C f3oT f3oC nf3oT nf3oC L3 L0 L1 L2 nsub psub L4_BUF
+X3_31 GY_3T GY_3C nGY_3T nGY_3C yoT yoC nyoT nyoC L3 L0 L1 L2 nsub psub L4_BUF
+X3_32 GNEWN32_3T GNEWN32_3C nGNEWN32_3T nGNEWN32_3C newn32oT newn32oC nnewn32oT nnewn32oC L3 L0 L1 L2 nsub psub L4_BUF
+XW3_33 GNEWN32_3T GNEWN32_3C nGNEWN32_3T nGNEWN32_3C GNEWN34_3T GNEWN34_3C nGNEWN34_3T nGNEWN34_3C f2oT f2oC nf2oT nf2oC newn32qT newn32qC nnewn32qT nnewn32qC newn34qT newn34qC nnewn34qT nnewn34qC GF2F_mf0T GF2F_mf1T GF2F_mf0C GF2F_mf1C GF2F_mn0T GF2F_mn1T GF2F_mn0C GF2F_mn1C L3 L0 L1 L2 nsub psub W_GF2
+XW3_34 GX_3T GX_3C nGX_3T nGX_3C ICNB_3T ICNB_3C nICNB_3T nICNB_3C GY_3T GY_3C nGY_3T nGY_3C cn4boT cn4boC ncn4boT ncn4boC xqT xqC nxqT nxqC cnbqT cnbqC ncnbqT ncnbqC yqT yqC nyqT nyqC GCN4BF_mf0T GCN4BF_mf1T GCN4BF_mf0C GCN4BF_mf1C GCN4BF_mn0T GCN4BF_mn1T GCN4BF_mn0C GCN4BF_mn1C L3 L0 L1 L2 nsub psub W_GCN4B
+XW3_35 GNEWN32_3T GNEWN32_3C nGNEWN32_3T nGNEWN32_3C GNEWN34_3T GNEWN34_3C nGNEWN34_3T nGNEWN34_3C GF3_3T GF3_3C nGF3_3T nGF3_3C GF0_3T GF0_3C nGF0_3T nGF0_3C GF1_3T GF1_3C nGF1_3T nGF1_3C aeboT aeboC naeboT naeboC newn32qT newn32qC nnewn32qT nnewn32qC newn34qT newn34qC nnewn34qT nnewn34qC f3qT f3qC nf3qT nf3qC f0qT f0qC nf0qT nf0qC f1qT f1qC nf1qT nf1qC GAEBF_mf0T GAEBF_mf1T GAEBF_mf2T GAEBF_mf3T GAEBF_mf4T GAEBF_mf0C GAEBF_mf1C GAEBF_mf2C GAEBF_mf3C GAEBF_mf4C GAEBF_mn0T GAEBF_mn1T GAEBF_mn2T GAEBF_mn3T GAEBF_mn4T GAEBF_mn0C GAEBF_mn1C GAEBF_mn2C GAEBF_mn3C GAEBF_mn4C L3 L0 L1 L2 nsub psub W_GAEB
+.ENDS TI74181

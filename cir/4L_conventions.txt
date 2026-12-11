@@ -1,0 +1,12 @@
+* Port declarations for the cells of aasrc/4LAL's lib/4L.cir whose port names do not follow its convention
+* (xi, xo, xp, xq). annotate reads it for cir/4L.cir on its own (a file DECK_conventions.txt beside DECK.cir);
+* for a copy elsewhere: python walker.py annotate PATH/4L.cir --conventions cir/4L_conventions.txt
+*
+* The gate-only ANDs read a line on one side (r) and its buffered copy on the other (c); the walker carries each signal
+* through the cell's bounding box with empty registers. chains=PORT@TICK,...[>] lists one signal's ports in order of
+* tick (> : it goes on past the cell); / separates signals; outputs= names the ports the cell drives.
+* The U cells are their compute cells renamed with the clocks L1 L0 L3 L2 (run backward), so r and c swap sides.
+* walker: L4_ANDG chains=ar@0,ac@1>/br@0>/yo@1 outputs=yo
+* walker: L4_ANDGU chains=ac@0,ar@1>/br@1>/yi@0
+* walker: L4_ANDZ chains=ar@0>/br@0>/yo@1 outputs=yo
+* walker: L4_ANDZU chains=ar@1>/br@1>/yi@0

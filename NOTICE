@@ -1,0 +1,28 @@
+aasrc/walker
+Copyright 2026 Zettaflops LLC.
+
+Licensed under the Apache License, Version 2.0 (the file LICENSE).
+
+The testbenches the self-test reads are those of aasrc/4LAL (github.com/aasrc/4LAL), under its own NOTICE; none is copied
+here. Copied from aasrc/4LAL, under the same license and copyright: cir/4L.cir (its lib/4L.cir) and cir/2L.cir (its
+common/2L.cir).
+
+Derived benchmark decks. Six decks are the forward halves of aasrc/4LAL's benchmark rings, cut out by tools/cutring.py.
+Each ring is a transistor netlist that aasrc/4LAL's tools synthesized from a published description (BLIF) of a benchmark
+function. The decks contain no part of those descriptions except the names of the inputs and outputs; no BLIF is
+included here. Per deck:
+
+* cir/TI74181_IP.cir (from aasrc/4LAL's ring benchmarks/W4_TI74181_K5): the function of the TI 74181 ALU. The BLIF is
+  made by aasrc/4LAL's tools/make_ti74181.py from the ISCAS high-level models of M. C. Hansen, H. Yalcin and
+  J. P. Hayes (1999), which "may be copied and used for research".
+* cir/O64_K2_IP.cir, O64_K3_IP.cir, O64_K4_IP.cir, O64_K5_IP.cir, O64_K6_IP.cir (from the rings benchmarks/W4_O64_K2
+  ... W4_O64_K6): the function of benchmark o64 of the IWLS93 collection (MCNC). Its BLIF is fetched by aasrc/4LAL's
+  tools/fetch_bench.py from P. Fiser's benchmark collection (https://ddd.fit.cvut.cz/www/prj/Benchmarks/) and checked
+  against its tools/SHA256SUMS; the collection is distributed for research and benchmarking without a stated license.
+
+The license of this repository covers Zettaflops' work in these decks (the circuits, their netlists and the tools that
+made them), not the benchmark functions themselves. Anyone redistributing the decks should consider the terms of the
+sources above as well.
+
+Written by Erik DeBenedictis, Zettaflops LLC, with Claude (Anthropic), an AI model, as collaborator. Claude wrote the
+Python code.
